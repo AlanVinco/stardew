@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://vpwpqdyprjau"]
+
+[ext_resource type="Script" uid="uid://uq1482op1cf5" path="res://Scenes/Enemys/enemy.gd" id="1_nntky"]
+[ext_resource type="PackedScene" uid="uid://civhcyp5qw6xx" path="res://Scenes/Enemys/damage_label.tscn" id="2_j6q6r"]
+
+[node name="Enemy" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 512
+collision_mask = 512
+script = ExtResource("1_nntky")
+damage_number_scene = ExtResource("2_j6q6r")

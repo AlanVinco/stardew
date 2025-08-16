@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dcbxp5nvviakd"
+path="res://.godot/imported/forest_theme.mp3-d3bf24d32bb837adbbda40c6a6dd55f8.mp3str"
+
+[deps]
+
+source_file="res://audio/music/StardewSongs/remix song/forest_theme.mp3"
+dest_files=["res://.godot/imported/forest_theme.mp3-d3bf24d32bb837adbbda40c6a6dd55f8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,78 @@
+[gd_scene load_steps=12 format=3 uid="uid://bauqs7r03h53d"]
+
+[ext_resource type="Script" uid="uid://sl1l5nbu8w13" path="res://Scenes/Enemys/enemy_slime.gd" id="1_xwb4k"]
+[ext_resource type="Script" uid="uid://b8jm07qhcjjac" path="res://Scenes/Enemys/finite_state_machine.gd" id="2_pxl7o"]
+[ext_resource type="Script" uid="uid://b7sv7ebctowmn" path="res://Scenes/Enemys/slime_idle.gd" id="3_mgetv"]
+[ext_resource type="Script" uid="uid://dwa1c8wssbe7r" path="res://Scenes/Enemys/slime_attack_state.gd" id="4_7kvfb"]
+[ext_resource type="Script" uid="uid://mcigescv6kl7" path="res://Scenes/Enemys/slime_die_state.gd" id="5_eijyp"]
+[ext_resource type="PackedScene" uid="uid://vpwpqdyprjau" path="res://Scenes/Enemys/enemy.tscn" id="6_eijyp"]
+[ext_resource type="PackedScene" uid="uid://rmrxpixg3qx1" path="res://Scenes/Enemys/hit_player.tscn" id="7_l07qh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eijyp"]
+radius = 23.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xudw8"]
+radius = 23.0217
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l07qh"]
+bg_color = Color(0.411506, 0.103376, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xudw8"]
+bg_color = Color(0, 0.542852, 0.141783, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_bottom = 1
+
+[node name="EnemySlime" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_xwb4k")
+health = 300
+
+[node name="FiniteStateMachine" type="Node" parent="." node_paths=PackedStringArray("state")]
+script = ExtResource("2_pxl7o")
+state = NodePath("SlimeIdleState")
+
+[node name="SlimeIdleState" type="Node" parent="FiniteStateMachine" node_paths=PackedStringArray("actor")]
+script = ExtResource("3_mgetv")
+actor = NodePath("../..")
+
+[node name="SlimeAttackState" type="Node" parent="FiniteStateMachine" node_paths=PackedStringArray("actor")]
+script = ExtResource("4_7kvfb")
+actor = NodePath("../..")
+
+[node name="SlimeDieState" type="Node" parent="FiniteStateMachine" node_paths=PackedStringArray("actor")]
+script = ExtResource("5_eijyp")
+actor = NodePath("../..")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+
+[node name="Enemy" parent="." node_paths=PackedStringArray("actor") instance=ExtResource("6_eijyp")]
+health = 300
+actor = NodePath("..")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Enemy"]
+shape = SubResource("CircleShape2D_eijyp")
+debug_color = Color(0.995776, 0, 0.199186, 0.42)
+
+[node name="HitPlayer" parent="." instance=ExtResource("7_l07qh")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitPlayer"]
+shape = SubResource("CircleShape2D_xudw8")
+
+[node name="LifeBar" type="ProgressBar" parent="."]
+offset_left = -28.0
+offset_top = 28.0
+offset_right = 28.0
+offset_bottom = 37.0
+theme_override_styles/background = SubResource("StyleBoxFlat_l07qh")
+theme_override_styles/fill = SubResource("StyleBoxFlat_xudw8")
+value = 50.0
+show_percentage = false
+
+[editable path="Enemy"]

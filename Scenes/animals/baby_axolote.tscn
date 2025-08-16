@@ -1,0 +1,141 @@
+[gd_scene load_steps=19 format=3 uid="uid://pavgfpiy105e"]
+
+[ext_resource type="PackedScene" uid="uid://ddcictqeobwth" path="res://Scenes/animals/animal.tscn" id="1_uk4sr"]
+[ext_resource type="Texture2D" uid="uid://dewip8syexcf3" path="res://Assets/animals/baby axolote-Sheet.png" id="2_icd6y"]
+[ext_resource type="AudioStream" uid="uid://br5ev0fhwq1ew" path="res://audio/sound/stardew/axolo_sound.ogg" id="3_uk4sr"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_134ff"]
+polygon = PackedVector2Array(-15, 12, 12, 13, 14, 20, -13, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rcrax"]
+atlas = ExtResource("2_icd6y")
+region = Rect2(0, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ds5rj"]
+atlas = ExtResource("2_icd6y")
+region = Rect2(25, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l36qf"]
+atlas = ExtResource("2_icd6y")
+region = Rect2(50, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qts25"]
+atlas = ExtResource("2_icd6y")
+region = Rect2(75, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4c2mg"]
+atlas = ExtResource("2_icd6y")
+region = Rect2(200, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_301ok"]
+atlas = ExtResource("2_icd6y")
+region = Rect2(225, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpgnk"]
+atlas = ExtResource("2_icd6y")
+region = Rect2(250, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqd50"]
+atlas = ExtResource("2_icd6y")
+region = Rect2(275, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ielm"]
+atlas = ExtResource("2_icd6y")
+region = Rect2(300, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i83np"]
+atlas = ExtResource("2_icd6y")
+region = Rect2(100, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmhsg"]
+atlas = ExtResource("2_icd6y")
+region = Rect2(125, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vy53o"]
+atlas = ExtResource("2_icd6y")
+region = Rect2(150, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obsew"]
+atlas = ExtResource("2_icd6y")
+region = Rect2(175, 0, 25, 34)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uk4sr"]
+animations = [{
+"frames": [{
+"duration": 7.0,
+"texture": SubResource("AtlasTexture_rcrax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ds5rj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l36qf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qts25")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_4c2mg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_301ok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tpgnk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqd50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ielm")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i83np")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fmhsg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vy53o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obsew")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 9.0
+}]
+
+[node name="BABY AXOLOTE" instance=ExtResource("1_uk4sr")]
+animal_name = "BABY AXOLOTE"
+
+[node name="Sombra" type="LightOccluder2D" parent="." index="0"]
+position = Vector2(0, -2)
+occluder = SubResource("OccluderPolygon2D_134ff")
+
+[node name="Animations" type="AnimatedSprite2D" parent="." index="3"]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_uk4sr")
+animation = &"walk"
+
+[node name="Label" type="Label" parent="Animations" index="0"]
+offset_left = -19.0
+offset_top = 32.0
+offset_right = 21.0
+offset_bottom = 46.0
+text = "ID"
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimalSound" type="AudioStreamPlayer2D" parent="." index="6"]
+stream = ExtResource("3_uk4sr")
+volume_db = -10.895

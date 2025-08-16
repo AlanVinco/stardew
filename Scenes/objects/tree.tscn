@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://iwj132reafb3"]
+
+[ext_resource type="Script" uid="uid://cjn8t3ma58yaf" path="res://Scenes/objects/tree.gd" id="1_uvtpv"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0yjm6"]
+radius = 31.0
+height = 130.0
+
+[node name="Tree" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_uvtpv")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+position = Vector2(21, 7)
+emitting = false
+amount = 30
+lifetime = 0.6
+explosiveness = 0.42
+spread = 180.0
+initial_velocity_min = 90.0
+initial_velocity_max = 90.0
+scale_amount_min = 0.08
+scale_amount_max = 5.0
+color = Color(1, 0.780998, 0.305641, 1)
+anim_speed_min = 9.05
+anim_speed_max = 27.15
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="." groups=["object"]]
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -2)
+shape = SubResource("CapsuleShape2D_0yjm6")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

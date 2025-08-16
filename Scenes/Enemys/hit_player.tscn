@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://rmrxpixg3qx1"]
+
+[ext_resource type="Script" uid="uid://4b1ca83vpx1g" path="res://Scenes/Enemys/hit_player.gd" id="1_225v7"]
+
+[node name="HitPlayer" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_225v7")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.2
+
+[node name="TimerSelectTarget" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="TimerSelectTarget" to="." method="_on_timer_select_target_timeout"]

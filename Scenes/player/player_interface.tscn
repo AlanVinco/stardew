@@ -1,0 +1,329 @@
+[gd_scene load_steps=16 format=3 uid="uid://d4vucfkb4j8o"]
+
+[ext_resource type="Script" uid="uid://cu2fctojvc7qr" path="res://Scenes/player/player_interface.gd" id="1_b7r0x"]
+[ext_resource type="Texture2D" uid="uid://dfnmfltaoktd5" path="res://Assets/ui/interface_player_bg.png" id="1_qtl62"]
+[ext_resource type="VideoStream" uid="uid://by7b6gwnrd8ba" path="res://video/bg_video_inter.ogv" id="2_mam2h"]
+[ext_resource type="Texture2D" uid="uid://bjp7lamutue6c" path="res://Assets/ui/interface_player/line1.png" id="3_mam2h"]
+[ext_resource type="Texture2D" uid="uid://dmbxgbsbe3u5i" path="res://Assets/ui/interface_player/player_line.png" id="4_smgkt"]
+[ext_resource type="Texture2D" uid="uid://b15nnvghnrgq0" path="res://Assets/ui/interface_player/player_shadow.png" id="5_xwegi"]
+[ext_resource type="Texture2D" uid="uid://eptobmis1ata" path="res://Assets/ui/interface_player/player_final_bg.png" id="6_ue74p"]
+[ext_resource type="Theme" uid="uid://xrt7f1h41bk1" path="res://Scenes/UI/button_talk.tres" id="8_dwjau"]
+[ext_resource type="Texture2D" uid="uid://beqad11r1oxkh" path="res://Assets/icons/q_icon.png" id="8_j5v7m"]
+[ext_resource type="Texture2D" uid="uid://d36gisjbgayje" path="res://Assets/icons/w_icon-Sheet.png" id="9_d08wm"]
+[ext_resource type="Texture2D" uid="uid://bgdka73it3bt6" path="res://Assets/icons/e_icon-Sheet.png" id="10_3h1qc"]
+[ext_resource type="Texture2D" uid="uid://btgfuyy7wpxd2" path="res://Assets/icons/r_icon-Sheet.png" id="11_dwjau"]
+[ext_resource type="Texture2D" uid="uid://denk5bkawngwr" path="res://Assets/ui/hand_icon/Bg_no_icon.png" id="12_3h1qc"]
+[ext_resource type="Texture2D" uid="uid://b4u7lun10ajqm" path="res://Assets/ui/hand_icon/hand_icon.png" id="13_dwjau"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42ywc"]
+bg_color = Color(0.176471, 0.176471, 0.176471, 0.819608)
+
+[node name="PlayerInterface" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b7r0x")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_mam2h")
+loop = true
+
+[node name="BG" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_qtl62")
+
+[node name="line" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_mam2h")
+
+[node name="player_line" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_smgkt")
+
+[node name="Shadow" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_xwegi")
+
+[node name="Player" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_ue74p")
+
+[node name="btn_remove" type="Button" parent="Player"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.183594
+anchor_right = 0.303125
+anchor_bottom = 0.0430556
+offset_left = 762.0
+offset_top = 211.0
+offset_right = 838.0
+offset_bottom = 229.0
+theme = ExtResource("8_dwjau")
+theme_override_font_sizes/font_size = 50
+text = "btn_remove"
+
+[node name="Audio" type="AudioStreamPlayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+offset_right = 96.0
+grow_vertical = 0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Q_image" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("8_j5v7m")
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/Q_image"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -27.0
+offset_right = 15.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 60
+text = "Q"
+
+[node name="RecuperacioQ" type="ProgressBar" parent="MarginContainer/HBoxContainer/Q_image"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_42ywc")
+max_value = 12.0
+fill_mode = 3
+show_percentage = false
+
+[node name="W_image" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("9_d08wm")
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/W_image"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -27.0
+offset_right = 15.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 60
+text = "W"
+
+[node name="RecuperacionW" type="ProgressBar" parent="MarginContainer/HBoxContainer/W_image"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_42ywc")
+max_value = 20.0
+fill_mode = 3
+show_percentage = false
+
+[node name="E_image2" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("10_3h1qc")
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/E_image2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -27.0
+offset_right = 15.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 60
+text = "E"
+
+[node name="RecuperacionE" type="ProgressBar" parent="MarginContainer/HBoxContainer/E_image2"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_42ywc")
+max_value = 12.0
+fill_mode = 3
+show_percentage = false
+
+[node name="R_image3" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("11_dwjau")
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/R_image3"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -27.0
+offset_right = 15.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 60
+text = "R"
+
+[node name="RecuperacionR" type="ProgressBar" parent="MarginContainer/HBoxContainer/R_image3"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_42ywc")
+max_value = 120.0
+fill_mode = 3
+show_percentage = false
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -116.0
+offset_top = -58.0
+offset_bottom = 58.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HandIcon" type="TextureRect" parent="MarginContainer2"]
+layout_mode = 2
+texture = ExtResource("12_3h1qc")
+
+[node name="TextureHandIcon" type="TextureRect" parent="MarginContainer2/HandIcon"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_dwjau")
+
+[node name="MarginContainer3" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -138.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer3"]
+layout_mode = 2
+
+[node name="LabelHp" type="Label" parent="MarginContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.675478, 0.624437, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 80
+text = "lbl_hp"
+
+[node name="LabelEnergy" type="Label" parent="MarginContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.867318, 0.637365, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 80
+text = "energ"
+
+[node name="LabelAttack" type="Label" parent="MarginContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.715543, 1, 0.689873, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 80
+text = "attac"
+
+[connection signal="pressed" from="Player/btn_remove" to="." method="_on_btn_remove_pressed"]

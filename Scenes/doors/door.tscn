@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://dl3esi4rap0iy"]
+
+[ext_resource type="Script" uid="uid://drsn0me4kr0m6" path="res://Scenes/doors/door.gd" id="1_6iq12"]
+[ext_resource type="Theme" uid="uid://xrt7f1h41bk1" path="res://Scenes/UI/button_talk.tres" id="2_06onu"]
+[ext_resource type="Texture2D" uid="uid://dpqsl3sjrbbu0" path="res://Scenes/lights/light_test.tres" id="2_stogp"]
+[ext_resource type="Shader" uid="uid://bwm561ws0diqh" path="res://Scenes/doors/door.gdshader" id="3_jhnyg"]
+[ext_resource type="Texture2D" uid="uid://4rulryqnhj1e" path="res://Assets/fx/light.png" id="4_06onu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stogp"]
+size = Vector2(39, 38)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s1wp8"]
+shader = ExtResource("3_jhnyg")
+shader_parameter/speed = 1.5
+
+[node name="Door" type="Area2D"]
+collision_layer = 0
+collision_mask = 1026
+script = ExtResource("1_6iq12")
+next_scene = "res://Scenes/Main.tscn"
+CiudadViene = "arena"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_stogp")
+
+[node name="Button" type="Button" parent="."]
+visible = false
+offset_left = -36.0
+offset_top = -51.0
+offset_right = 36.0
+offset_bottom = -20.0
+theme = ExtResource("2_06onu")
+theme_override_constants/outline_size = 5
+text = "txt_enter"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_s1wp8")
+position = Vector2(-9.53674e-07, -9.53674e-07)
+scale = Vector2(1.44, 1.44)
+texture = ExtResource("4_06onu")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+energy = 10.36
+shadow_enabled = true
+texture = ExtResource("2_stogp")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

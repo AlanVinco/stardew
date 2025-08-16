@@ -1,0 +1,66 @@
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://xrt7f1h41bk1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h5epn"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.789964, 0, 0.148477, 1)
+border_width_left = 2
+border_width_bottom = 2
+border_color = Color(0.682353, 0.137255, 0.203922, 1)
+border_blend = true
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ulwif"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.984314, 0.419608, 0.113725, 1)
+border_width_left = 2
+border_width_bottom = 2
+border_color = Color(0.682353, 0.137255, 0.203922, 1)
+border_blend = true
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_df61i"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.789964, 0, 0.148477, 1)
+border_width_left = 2
+border_width_bottom = 2
+border_color = Color(0.682353, 0.137255, 0.203922, 1)
+border_blend = true
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_size = 2
+
+[resource]
+Button/styles/hover = SubResource("StyleBoxFlat_h5epn")
+Button/styles/normal = SubResource("StyleBoxFlat_ulwif")
+Button/styles/pressed = SubResource("StyleBoxFlat_df61i")

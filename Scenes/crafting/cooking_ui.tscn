@@ -1,0 +1,49 @@
+[gd_scene load_steps=4 format=3 uid="uid://b0ke8y3kb6l4d"]
+
+[ext_resource type="Script" uid="uid://d3dt3dx3hn8rv" path="res://Scenes/crafting/cooking_ui.gd" id="1_baj8u"]
+[ext_resource type="Texture2D" uid="uid://cmucr245dtste" path="res://Assets/crafting/bg_craft.png" id="2_khtfn"]
+[ext_resource type="Texture2D" uid="uid://bnns4xcid4rb" path="res://Assets/cooking/bg_cook.png" id="3_br70d"]
+
+[node name="CookingUI" type="Control"]
+top_level = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_baj8u")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_khtfn")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_br70d")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.375
+anchor_top = 0.0833333
+anchor_right = 0.64375
+anchor_bottom = 0.805556
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer"]
+z_index = 200
+layout_mode = 2

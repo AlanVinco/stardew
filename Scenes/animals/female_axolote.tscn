@@ -1,0 +1,156 @@
+[gd_scene load_steps=21 format=3 uid="uid://bymhqrvklsdjp"]
+
+[ext_resource type="PackedScene" uid="uid://ddcictqeobwth" path="res://Scenes/animals/animal.tscn" id="1_5vf23"]
+[ext_resource type="Texture2D" uid="uid://cqbgiw63q12ea" path="res://Assets/animals/female_axolo-Sheet.png" id="2_u0vyv"]
+[ext_resource type="AudioStream" uid="uid://br5ev0fhwq1ew" path="res://audio/sound/stardew/axolo_sound.ogg" id="4_6nt5m"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_6x80a"]
+polygon = PackedVector2Array(-15, 12, 12, 13, 14, 20, -13, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6pr7"]
+atlas = ExtResource("2_u0vyv")
+region = Rect2(0, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cj4lr"]
+atlas = ExtResource("2_u0vyv")
+region = Rect2(55, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hatl"]
+atlas = ExtResource("2_u0vyv")
+region = Rect2(110, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4a6mo"]
+atlas = ExtResource("2_u0vyv")
+region = Rect2(165, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwgh3"]
+atlas = ExtResource("2_u0vyv")
+region = Rect2(550, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vf23"]
+atlas = ExtResource("2_u0vyv")
+region = Rect2(605, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0vyv"]
+atlas = ExtResource("2_u0vyv")
+region = Rect2(660, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ygg8j"]
+atlas = ExtResource("2_u0vyv")
+region = Rect2(715, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nt5m"]
+atlas = ExtResource("2_u0vyv")
+region = Rect2(770, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6x80a"]
+atlas = ExtResource("2_u0vyv")
+region = Rect2(220, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7l1h3"]
+atlas = ExtResource("2_u0vyv")
+region = Rect2(275, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtuvv"]
+atlas = ExtResource("2_u0vyv")
+region = Rect2(330, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4uhp"]
+atlas = ExtResource("2_u0vyv")
+region = Rect2(385, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_307qa"]
+atlas = ExtResource("2_u0vyv")
+region = Rect2(440, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7thg"]
+atlas = ExtResource("2_u0vyv")
+region = Rect2(495, 0, 55, 68)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fwgh3"]
+animations = [{
+"frames": [{
+"duration": 7.0,
+"texture": SubResource("AtlasTexture_v6pr7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cj4lr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hatl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4a6mo")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_fwgh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vf23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0vyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ygg8j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nt5m")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6x80a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7l1h3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtuvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4uhp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_307qa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b7thg")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 9.0
+}]
+
+[node name="FEMALE AXOLOTE" instance=ExtResource("1_5vf23")]
+animal_name = "FEMALE AXOLOTE"
+gender = "FEMALE"
+
+[node name="Sombra" type="LightOccluder2D" parent="." index="0"]
+position = Vector2(0, -2)
+occluder = SubResource("OccluderPolygon2D_6x80a")
+
+[node name="Animations" type="AnimatedSprite2D" parent="." index="3"]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_fwgh3")
+animation = &"walk"
+
+[node name="Label" type="Label" parent="Animations" index="0"]
+offset_left = -19.0
+offset_top = 32.0
+offset_right = 21.0
+offset_bottom = 46.0
+text = "ID"
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimalSound" type="AudioStreamPlayer2D" parent="." index="6"]
+stream = ExtResource("4_6nt5m")
+volume_db = -10.895

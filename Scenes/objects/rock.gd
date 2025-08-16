@@ -21,24 +21,25 @@ func spawn_item(data, position):
 	
 
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if Stats.item_selected == "PICKAXE" and rock_state == "":
-		if event.is_action("mouse_action"):
-			if durability > 0:
-				durability -= 1
-				audio.stream = load("res://sonidos/sounds/hit_rock1.ogg")
-				audio.pitch_scale = randf_range(1.0, 2.0)
-				audio.play() 
-				Stats.expend_energy(1)
-				$CPUParticles2D.emitting = true
-				await get_tree().create_timer(0.5).timeout
-				$CPUParticles2D.emitting = false
-			else:
-				$Area2D/CollisionShape2D.disabled = true
-				Stats.expend_energy(1)
-				$TextureRect.visible = false
-				spawn_item(Global.spawnable_items[0], position)
-				rock_state = "destroy"
-				audio.stream = load("res://sonidos/sounds/rock_destroy.ogg")
-				audio.play()
-				await get_tree().create_timer(3.0).timeout
-				queue_free()
+	if !Global.player_node.is_dead:
+		if Stats.item_selected == "PICKAXE" and rock_state == "":
+			if event.is_action("mouse_action"):
+				if durability > 0:
+					durability -= 1
+					audio.stream = load("res://sonidos/sounds/hit_rock1.ogg")
+					audio.pitch_scale = randf_range(1.0, 2.0)
+					audio.play() 
+					Stats.expend_energy(1)
+					$CPUParticles2D.emitting = true
+					await get_tree().create_timer(0.5).timeout
+					$CPUParticles2D.emitting = false
+				else:
+					$Area2D/CollisionShape2D.disabled = true
+					Stats.expend_energy(1)
+					$TextureRect.visible = false
+					spawn_item(Global.spawnable_items[0], position)
+					rock_state = "destroy"
+					audio.stream = load("res://sonidos/sounds/rock_destroy.ogg")
+					audio.play()
+					await get_tree().create_timer(3.0).timeout
+					queue_free()

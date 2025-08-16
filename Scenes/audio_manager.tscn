@@ -1,0 +1,92 @@
+[gd_scene load_steps=21 format=3 uid="uid://bdvbmyvee2lri"]
+
+[ext_resource type="Script" uid="uid://brtketmo63a3c" path="res://Scenes/audio_manager.gd" id="1_x3jwi"]
+[ext_resource type="AudioStream" uid="uid://b5e7nnwb254qi" path="res://audio/sound/stardew/birds3.ogg" id="2_x3jwi"]
+[ext_resource type="AudioStream" uid="uid://c3ebpca5k6j0e" path="res://audio/music/GOBLIN_SONGS/GAME_STATE_1.ogg" id="4_8b11i"]
+[ext_resource type="AudioStream" uid="uid://wkuenhrl73mw" path="res://audio/music/StardewSongs/DAY_THEME.ogg" id="4_x3jwi"]
+[ext_resource type="AudioStream" uid="uid://bsfs8bbg8lm2y" path="res://audio/music/StardewSongs/GOLEM_BATTLE.ogg" id="5_fasow"]
+[ext_resource type="AudioStream" uid="uid://dcbxp5nvviakd" path="res://audio/music/StardewSongs/remix song/forest_theme.mp3" id="6_1bal0"]
+[ext_resource type="AudioStream" uid="uid://mdkv1m4aunpt" path="res://audio/music/StardewSongs/remix song/RANCH_THEME_remasted.ogg" id="7_dv115"]
+[ext_resource type="AudioStream" uid="uid://dvec8wyc5xog1" path="res://audio/music/StardewSongs/remix song/MEDIO_DIA_REMIX.ogg" id="8_tesok"]
+[ext_resource type="AudioStream" uid="uid://noeyuxayj7mi" path="res://audio/music/closer-track2.ogg" id="9_ic5jq"]
+[ext_resource type="AudioStream" uid="uid://dm3oqhtuep412" path="res://audio/music/StardewSongs/remix song/NIGHT_REMIX.ogg" id="9_s7ae5"]
+[ext_resource type="AudioStream" uid="uid://bj0dybeofxpcw" path="res://audio/music/closer-track3.ogg" id="10_if78k"]
+[ext_resource type="AudioStream" uid="uid://cdh732d3wt0cc" path="res://audio/music/StardewSongs/remix song/LATE_NIGHT_THEME.ogg" id="10_s7ae5"]
+[ext_resource type="AudioStream" uid="uid://cws87rgh58q5i" path="res://audio/music/closer-final.mp3" id="11_8igv3"]
+[ext_resource type="AudioStream" uid="uid://04316lm8dm07" path="res://audio/music/StardewSongs/remix song/CEMENTERY_THEME.ogg" id="11_s7ae5"]
+[ext_resource type="AudioStream" uid="uid://c0rj53sr2psq" path="res://audio/music/StardewSongs/remix song/CAVE_THEME.ogg" id="11_w4e61"]
+[ext_resource type="AudioStream" uid="uid://dq35tg18kgjiv" path="res://audio/music/StardewSongs/AFTERNON_THEME.ogg" id="15_58qpp"]
+[ext_resource type="AudioStream" uid="uid://b148eana0vm6q" path="res://audio/music/StardewSongs/NIGHT_THEME.ogg" id="15_x3jwi"]
+[ext_resource type="AudioStream" uid="uid://dxei4rnpllf1d" path="res://audio/music/StardewSongs/STATUS_THEME.ogg" id="25_h2e5n"]
+[ext_resource type="AudioStream" uid="uid://djg3yomh0a5fr" path="res://audio/music/StardewSongs/FISHING_THEME.ogg" id="25_x3jwi"]
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_m6ggh"]
+clip_count = 17
+clip_0/name = &"GAME_STATE1"
+clip_0/stream = ExtResource("4_8b11i")
+clip_0/auto_advance = 0
+clip_1/name = &"DAY_THEME2"
+clip_1/stream = ExtResource("4_x3jwi")
+clip_1/auto_advance = 0
+clip_2/name = &"AFTERNON_THEME2"
+clip_2/stream = ExtResource("15_58qpp")
+clip_2/auto_advance = 0
+clip_3/name = &"NIGHT_THEME2"
+clip_3/stream = ExtResource("15_x3jwi")
+clip_3/auto_advance = 0
+clip_4/name = &"FISHING_THEME"
+clip_4/stream = ExtResource("25_x3jwi")
+clip_4/auto_advance = 0
+clip_5/name = &"CLOSER2"
+clip_5/stream = ExtResource("9_ic5jq")
+clip_5/auto_advance = 0
+clip_6/name = &"CLOSER3"
+clip_6/stream = ExtResource("10_if78k")
+clip_6/auto_advance = 0
+clip_7/name = &"CLOSERFINAL"
+clip_7/stream = ExtResource("11_8igv3")
+clip_7/auto_advance = 0
+clip_8/name = &"NEW_DAY"
+clip_8/stream = ExtResource("25_h2e5n")
+clip_8/auto_advance = 0
+clip_9/name = &"GOLEM_THEME"
+clip_9/stream = ExtResource("5_fasow")
+clip_9/auto_advance = 0
+clip_10/name = &"FOREST_THEME"
+clip_10/stream = ExtResource("6_1bal0")
+clip_10/auto_advance = 0
+clip_11/name = &"DAY_THEME"
+clip_11/stream = ExtResource("7_dv115")
+clip_11/auto_advance = 0
+clip_12/name = &"AFTERNON_THEME"
+clip_12/stream = ExtResource("8_tesok")
+clip_12/auto_advance = 0
+clip_13/name = &"NIGHT_THEME"
+clip_13/stream = ExtResource("9_s7ae5")
+clip_13/auto_advance = 0
+clip_14/name = &"NIGHT_LATE_THEME"
+clip_14/stream = ExtResource("10_s7ae5")
+clip_14/auto_advance = 0
+clip_15/name = &"CAVE_THEME"
+clip_15/stream = ExtResource("11_w4e61")
+clip_15/auto_advance = 0
+clip_16/name = &"CEMENTERY_THEME"
+clip_16/stream = ExtResource("11_s7ae5")
+clip_16/auto_advance = 0
+initial_clip = 11
+
+[node name="AudioManager" type="Node"]
+process_mode = 3
+script = ExtResource("1_x3jwi")
+
+[node name="Sounds" type="AudioStreamPlayer" parent="."]
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_x3jwi")
+parameters/looping = true
+
+[node name="MusicTemporal" type="AudioStreamPlayer" parent="."]
+
+[node name="AudioManager" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamInteractive_m6ggh")
+bus = &"Music"

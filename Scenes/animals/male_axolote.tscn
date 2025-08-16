@@ -1,0 +1,157 @@
+[gd_scene load_steps=21 format=3 uid="uid://buq7jpgye1rp7"]
+
+[ext_resource type="PackedScene" uid="uid://ddcictqeobwth" path="res://Scenes/animals/animal.tscn" id="1_ajng8"]
+[ext_resource type="Texture2D" uid="uid://bx47f0e4r1ff4" path="res://Assets/animals/male_axolo-Sheet.png" id="2_dbxgi"]
+[ext_resource type="AudioStream" uid="uid://br5ev0fhwq1ew" path="res://audio/sound/stardew/axolo_sound.ogg" id="3_si4d8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7lyrj"]
+atlas = ExtResource("2_dbxgi")
+region = Rect2(0, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdudt"]
+atlas = ExtResource("2_dbxgi")
+region = Rect2(55, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukbpc"]
+atlas = ExtResource("2_dbxgi")
+region = Rect2(110, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0l806"]
+atlas = ExtResource("2_dbxgi")
+region = Rect2(165, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vp3xx"]
+atlas = ExtResource("2_dbxgi")
+region = Rect2(550, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41wni"]
+atlas = ExtResource("2_dbxgi")
+region = Rect2(605, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rpgj6"]
+atlas = ExtResource("2_dbxgi")
+region = Rect2(660, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uejcc"]
+atlas = ExtResource("2_dbxgi")
+region = Rect2(715, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0ora"]
+atlas = ExtResource("2_dbxgi")
+region = Rect2(770, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cp8s"]
+atlas = ExtResource("2_dbxgi")
+region = Rect2(220, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71064"]
+atlas = ExtResource("2_dbxgi")
+region = Rect2(275, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c8rdf"]
+atlas = ExtResource("2_dbxgi")
+region = Rect2(330, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_65rb8"]
+atlas = ExtResource("2_dbxgi")
+region = Rect2(385, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7p0e"]
+atlas = ExtResource("2_dbxgi")
+region = Rect2(440, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v50j0"]
+atlas = ExtResource("2_dbxgi")
+region = Rect2(495, 0, 55, 68)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7x33r"]
+animations = [{
+"frames": [{
+"duration": 7.0,
+"texture": SubResource("AtlasTexture_7lyrj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cdudt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukbpc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0l806")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_vp3xx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_41wni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rpgj6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uejcc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e0ora")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3cp8s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71064")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c8rdf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_65rb8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7p0e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v50j0")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 9.0
+}]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_6yv4r"]
+polygon = PackedVector2Array(-15, 12, 12, 13, 14, 20, -13, 22)
+
+[node name="MALE AXOLOTE" instance=ExtResource("1_ajng8")]
+animal_name = "MALE AXOLOTE"
+
+[node name="Animations" type="AnimatedSprite2D" parent="." index="2"]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_7x33r")
+animation = &"walk"
+frame = 2
+frame_progress = 0.768445
+
+[node name="Label" type="Label" parent="Animations" index="0"]
+offset_left = -19.0
+offset_top = 32.0
+offset_right = 21.0
+offset_bottom = 46.0
+text = "ID"
+metadata/_edit_use_anchors_ = true
+
+[node name="Sombra" type="LightOccluder2D" parent="." index="5"]
+position = Vector2(0, -2)
+occluder = SubResource("OccluderPolygon2D_6yv4r")
+
+[node name="AnimalSound" type="AudioStreamPlayer2D" parent="." index="6"]
+stream = ExtResource("3_si4d8")
+volume_db = -10.895

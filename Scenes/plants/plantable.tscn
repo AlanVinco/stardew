@@ -8,7 +8,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qq78d"]
 size = Vector2(16, 16)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w8qnm"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j0njt"]
 texture = ExtResource("1_qq78d")
 0:0/0 = 0
 1:0/0 = 0
@@ -81,7 +81,7 @@ texture = ExtResource("1_qq78d")
 8:6/0 = 0
 9:6/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_luyk7"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0mn47"]
 texture = ExtResource("2_w8qnm")
 0:0/0 = 0
 1:0/0 = 0
@@ -154,7 +154,7 @@ texture = ExtResource("2_w8qnm")
 8:6/0 = 0
 9:6/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3eseg"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j6m8y"]
 texture = ExtResource("3_luyk7")
 0:0/0 = 0
 1:0/0 = 0
@@ -224,9 +224,9 @@ texture = ExtResource("3_luyk7")
 9:6/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_psp28"]
-sources/0 = SubResource("TileSetAtlasSource_w8qnm")
-sources/1 = SubResource("TileSetAtlasSource_luyk7")
-sources/2 = SubResource("TileSetAtlasSource_3eseg")
+sources/0 = SubResource("TileSetAtlasSource_j0njt")
+sources/1 = SubResource("TileSetAtlasSource_0mn47")
+sources/2 = SubResource("TileSetAtlasSource_j6m8y")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2acmv"]
 texture = ExtResource("1_qq78d")

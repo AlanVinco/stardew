@@ -1,0 +1,142 @@
+[gd_scene load_steps=19 format=3 uid="uid://cr6h3fc0w5kn3"]
+
+[ext_resource type="PackedScene" uid="uid://ddcictqeobwth" path="res://Scenes/animals/animal.tscn" id="1_yjdsp"]
+[ext_resource type="Texture2D" uid="uid://dr7s4mtde8wtq" path="res://Assets/animals/gallina-Sheet.png" id="2_d25y0"]
+[ext_resource type="AudioStream" uid="uid://5yokgfxo7tii" path="res://audio/sound/stardew/gallina_sound.ogg" id="3_d25y0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xik73"]
+atlas = ExtResource("2_d25y0")
+region = Rect2(0, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51qyn"]
+atlas = ExtResource("2_d25y0")
+region = Rect2(55, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkr6w"]
+atlas = ExtResource("2_d25y0")
+region = Rect2(110, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdin3"]
+atlas = ExtResource("2_d25y0")
+region = Rect2(165, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pu5ow"]
+atlas = ExtResource("2_d25y0")
+region = Rect2(440, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yroe8"]
+atlas = ExtResource("2_d25y0")
+region = Rect2(495, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3qdr"]
+atlas = ExtResource("2_d25y0")
+region = Rect2(550, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31ti5"]
+atlas = ExtResource("2_d25y0")
+region = Rect2(605, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wcpyx"]
+atlas = ExtResource("2_d25y0")
+region = Rect2(660, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3w8a"]
+atlas = ExtResource("2_d25y0")
+region = Rect2(220, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ttep0"]
+atlas = ExtResource("2_d25y0")
+region = Rect2(275, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbc72"]
+atlas = ExtResource("2_d25y0")
+region = Rect2(330, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5nmbj"]
+atlas = ExtResource("2_d25y0")
+region = Rect2(385, 0, 55, 68)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fkr6w"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_xik73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51qyn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkr6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdin3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_pu5ow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yroe8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3qdr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31ti5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcpyx")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3w8a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ttep0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbc72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5nmbj")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 12.0
+}]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_51qyn"]
+polygon = PackedVector2Array(-15, 12, 12, 13, 14, 20, -13, 22)
+
+[node name="Hen" instance=ExtResource("1_yjdsp")]
+animal_name = "HEN"
+gender = "FEMALE"
+
+[node name="Animations" type="AnimatedSprite2D" parent="." index="2"]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_fkr6w")
+animation = &"sleep"
+
+[node name="Label" type="Label" parent="Animations" index="0"]
+offset_left = -19.0
+offset_top = 32.0
+offset_right = 21.0
+offset_bottom = 46.0
+text = "ID"
+metadata/_edit_use_anchors_ = true
+
+[node name="Sombra" type="LightOccluder2D" parent="." index="5"]
+position = Vector2(0, -2)
+occluder = SubResource("OccluderPolygon2D_51qyn")
+
+[node name="AnimalSound" type="AudioStreamPlayer2D" parent="." index="6"]
+stream = ExtResource("3_d25y0")
+volume_db = -10.895

@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://cx2d4gnw1cdsi"]
+
+[ext_resource type="PackedScene" uid="uid://bb4soeb7g1jpk" path="res://Scenes/Enemys/bulet.tscn" id="1_16dbd"]
+
+[node name="Rock_bullet" instance=ExtResource("1_16dbd")]
+collision_layer = 0
+collision_mask = 2
+municion = "roca"
+speed = 500
+damage = 10
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

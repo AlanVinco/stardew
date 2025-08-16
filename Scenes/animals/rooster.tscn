@@ -1,0 +1,141 @@
+[gd_scene load_steps=19 format=3 uid="uid://dbmep0nxkqw6v"]
+
+[ext_resource type="PackedScene" uid="uid://ddcictqeobwth" path="res://Scenes/animals/animal.tscn" id="1_ib73x"]
+[ext_resource type="Texture2D" uid="uid://di5diq1ojhotr" path="res://Assets/animals/gallo-Sheet.png" id="2_ib73x"]
+[ext_resource type="AudioStream" uid="uid://bt7fol6ks5aqt" path="res://audio/sound/stardew/gallo_sound.ogg" id="3_ib73x"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_b5glf"]
+polygon = PackedVector2Array(-5, 12, 12, 13, 14, 20, -6, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rndj4"]
+atlas = ExtResource("2_ib73x")
+region = Rect2(0, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2bo7r"]
+atlas = ExtResource("2_ib73x")
+region = Rect2(55, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nsywd"]
+atlas = ExtResource("2_ib73x")
+region = Rect2(110, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b5glf"]
+atlas = ExtResource("2_ib73x")
+region = Rect2(165, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsr33"]
+atlas = ExtResource("2_ib73x")
+region = Rect2(440, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oqiuh"]
+atlas = ExtResource("2_ib73x")
+region = Rect2(495, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5ovq"]
+atlas = ExtResource("2_ib73x")
+region = Rect2(550, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpnpk"]
+atlas = ExtResource("2_ib73x")
+region = Rect2(605, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yp3tw"]
+atlas = ExtResource("2_ib73x")
+region = Rect2(660, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c67p2"]
+atlas = ExtResource("2_ib73x")
+region = Rect2(220, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m2l87"]
+atlas = ExtResource("2_ib73x")
+region = Rect2(275, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xl25c"]
+atlas = ExtResource("2_ib73x")
+region = Rect2(330, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrnsb"]
+atlas = ExtResource("2_ib73x")
+region = Rect2(385, 0, 55, 68)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ib73x"]
+animations = [{
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_rndj4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2bo7r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nsywd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b5glf")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsr33")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oqiuh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5ovq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qpnpk")
+}, {
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_yp3tw")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c67p2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m2l87")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xl25c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rrnsb")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 12.0
+}]
+
+[node name="Rooster" instance=ExtResource("1_ib73x")]
+animal_name = "ROOSTER"
+
+[node name="Sombra" type="LightOccluder2D" parent="." index="2"]
+position = Vector2(0, -2)
+occluder = SubResource("OccluderPolygon2D_b5glf")
+
+[node name="Animations" type="AnimatedSprite2D" parent="." index="3"]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_ib73x")
+animation = &"idle"
+
+[node name="Label" type="Label" parent="Animations" index="0"]
+offset_left = -19.0
+offset_top = 32.0
+offset_right = 21.0
+offset_bottom = 46.0
+text = "ID"
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimalSound" type="AudioStreamPlayer2D" parent="." index="4"]
+stream = ExtResource("3_ib73x")
+volume_db = -10.895

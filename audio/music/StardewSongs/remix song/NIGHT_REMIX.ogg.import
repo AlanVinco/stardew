@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dm3oqhtuep412"
+path="res://.godot/imported/NIGHT_REMIX.ogg-bf5a057f8b349d6856b6454a19fb540f.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/StardewSongs/remix song/NIGHT_REMIX.ogg"
+dest_files=["res://.godot/imported/NIGHT_REMIX.ogg-bf5a057f8b349d6856b6454a19fb540f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

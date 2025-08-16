@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3 uid="uid://ddcictqeobwth"]
+
+[ext_resource type="Script" uid="uid://i4i1gxbw5uwe" path="res://Scenes/animals/animal.gd" id="1_gu4b7"]
+[ext_resource type="Theme" uid="uid://xrt7f1h41bk1" path="res://Scenes/UI/button_talk.tres" id="3_5rt3y"]
+[ext_resource type="AudioStream" uid="uid://cwmmsmr0jhj4i" path="res://audio/sound/stardew/pop.ogg" id="4_egcrx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ov70"]
+size = Vector2(67, 54)
+
+[node name="Animal" type="CharacterBody2D"]
+script = ExtResource("1_gu4b7")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_4ov70")
+
+[node name="OptionsContainer" type="VBoxContainer" parent="."]
+visible = false
+offset_left = -28.0
+offset_top = -59.0
+offset_right = 29.0
+offset_bottom = -19.0
+
+[node name="btn_fed" type="Button" parent="OptionsContainer"]
+layout_mode = 2
+theme = ExtResource("3_5rt3y")
+theme_override_constants/outline_size = 5
+text = "btn_feed"
+
+[node name="btn_pick" type="Button" parent="OptionsContainer"]
+layout_mode = 2
+theme = ExtResource("3_5rt3y")
+theme_override_constants/outline_size = 5
+text = "btn_pick"
+
+[node name="PopSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_egcrx")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="pressed" from="OptionsContainer/btn_fed" to="." method="_on_btn_fed_pressed"]
+[connection signal="pressed" from="OptionsContainer/btn_pick" to="." method="_on_btn_pick_pressed"]

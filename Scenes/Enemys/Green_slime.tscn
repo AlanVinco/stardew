@@ -1,0 +1,179 @@
+[gd_scene load_steps=23 format=3 uid="uid://uoyn2qxt71hx"]
+
+[ext_resource type="PackedScene" uid="uid://bauqs7r03h53d" path="res://Scenes/Enemys/enemy_slime.tscn" id="1_0ce87"]
+[ext_resource type="Texture2D" uid="uid://w71vs4a04wk3" path="res://Assets/enemys/slime_normal-Sheet.png" id="2_vse5h"]
+[ext_resource type="AudioStream" uid="uid://c5asd4yjhr7le" path="res://audio/sound/stardew/slime_hit.ogg" id="3_vse5h"]
+[ext_resource type="AudioStream" uid="uid://cvhy0bkg7cdnb" path="res://audio/sound/stardew/slime_jump.ogg" id="4_tpofc"]
+[ext_resource type="AudioStream" uid="uid://cs6i6tqaycl4f" path="res://audio/sound/stardew/SlimeDie.ogg" id="4_yijta"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_yijta"]
+polygon = PackedVector2Array(-1, 15, 32, 14, 32, 18, 32, 20, -2, 20)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tpofc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ce87"]
+atlas = ExtResource("2_vse5h")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vse5h"]
+atlas = ExtResource("2_vse5h")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yijta"]
+atlas = ExtResource("2_vse5h")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpofc"]
+atlas = ExtResource("2_vse5h")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tt5d6"]
+atlas = ExtResource("2_vse5h")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_07bsd"]
+atlas = ExtResource("2_vse5h")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rk7s"]
+atlas = ExtResource("2_vse5h")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_337q3"]
+atlas = ExtResource("2_vse5h")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_th4f2"]
+atlas = ExtResource("2_vse5h")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ey2s1"]
+atlas = ExtResource("2_vse5h")
+region = Rect2(384, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rc30n"]
+atlas = ExtResource("2_vse5h")
+region = Rect2(432, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0nh2c"]
+atlas = ExtResource("2_vse5h")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2m2gx"]
+atlas = ExtResource("2_vse5h")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omuk5"]
+atlas = ExtResource("2_vse5h")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_07bsd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ce87")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vse5h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yijta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tpofc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tt5d6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_07bsd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rk7s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_337q3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_th4f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ey2s1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rc30n")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"die",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_0nh2c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2m2gx")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_omuk5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}]
+
+[node name="EnemySlime" node_paths=PackedStringArray("animator") instance=ExtResource("1_0ce87")]
+y_sort_enabled = true
+EnemyName = "Slime"
+animator = NodePath("Animations")
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="." index="3"]
+stream = ExtResource("3_vse5h")
+
+[node name="DieSound" type="AudioStreamPlayer2D" parent="." index="4"]
+stream = ExtResource("4_yijta")
+
+[node name="AttackSound" type="AudioStreamPlayer2D" parent="." index="5"]
+stream = ExtResource("4_tpofc")
+
+[node name="HitPlayer" parent="." index="6" node_paths=PackedStringArray("animator", "actor")]
+animator = NodePath("../Animations")
+actor = NodePath("../Enemy")
+
+[node name="CollisionShape2D" parent="HitPlayer" index="2"]
+debug_color = Color(1, 1, 1, 0.42)
+
+[node name="Sombra" type="LightOccluder2D" parent="." index="7"]
+position = Vector2(-14, -8)
+occluder = SubResource("OccluderPolygon2D_yijta")
+
+[node name="Animations" type="AnimatedSprite2D" parent="." index="8"]
+material = SubResource("ShaderMaterial_tpofc")
+sprite_frames = SubResource("SpriteFrames_07bsd")
+animation = &"attack"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." index="9"]
+emitting = false
+amount = 30
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.7
+spread = 180.0
+initial_velocity_min = 201.0
+initial_velocity_max = 241.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.239216, 0.764706, 0.313726, 1)
+
+[connection signal="animation_changed" from="Animations" to="." method="_on_animations_animation_changed"]
+[connection signal="animation_finished" from="Animations" to="." method="_on_animations_animation_finished"]
+
+[editable path="Enemy"]

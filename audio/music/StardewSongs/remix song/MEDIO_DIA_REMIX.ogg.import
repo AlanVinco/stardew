@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dvec8wyc5xog1"
+path="res://.godot/imported/MEDIO_DIA_REMIX.ogg-207fdc26648852d6119d7710d5a2c66b.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/StardewSongs/remix song/MEDIO_DIA_REMIX.ogg"
+dest_files=["res://.godot/imported/MEDIO_DIA_REMIX.ogg-207fdc26648852d6119d7710d5a2c66b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

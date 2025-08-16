@@ -1,0 +1,63 @@
+[gd_scene load_steps=6 format=3 uid="uid://ygiv65xgcgv0"]
+
+[ext_resource type="Script" uid="uid://boghvxlbu3qxh" path="res://Scenes/crafting/CraftingStation.gd" id="1_1ns40"]
+[ext_resource type="PackedScene" uid="uid://dnt0fbcu8efke" path="res://Scenes/crafting/crafting_ui.tscn" id="1_c2rr1"]
+[ext_resource type="Texture2D" uid="uid://cf55u1k7nylvt" path="res://Assets/crafting/anvil.png" id="3_f0u5h"]
+[ext_resource type="Theme" uid="uid://xrt7f1h41bk1" path="res://Scenes/UI/button_talk.tres" id="4_owxyu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f0u5h"]
+size = Vector2(91, 79)
+
+[node name="CraftingStation" type="Node2D"]
+script = ExtResource("1_1ns40")
+
+[node name="Anvil" type="Sprite2D" parent="."]
+texture = ExtResource("3_f0u5h")
+
+[node name="btn_craft" type="Button" parent="Anvil"]
+visible = false
+offset_left = -32.0
+offset_top = -35.0
+offset_right = 39.0
+offset_bottom = -13.0
+theme = ExtResource("4_owxyu")
+theme_override_constants/outline_size = 5
+text = "btn_craft"
+
+[node name="Area2D" type="Area2D" parent="Anvil"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Anvil/Area2D"]
+position = Vector2(2.5, 4.5)
+shape = SubResource("RectangleShape2D_f0u5h")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="CraftingUI" parent="CanvasLayer" instance=ExtResource("1_c2rr1")]
+z_index = 50
+
+[node name="btn_close" type="Button" parent="CanvasLayer"]
+z_index = 200
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -121.0
+offset_right = -11.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("4_owxyu")
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 100
+text = "X
+"
+
+[connection signal="pressed" from="Anvil/btn_craft" to="." method="_on_btn_craft_pressed"]
+[connection signal="body_entered" from="Anvil/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Anvil/Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="pressed" from="CanvasLayer/btn_close" to="." method="_on_btn_close_pressed"]

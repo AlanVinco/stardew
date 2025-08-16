@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://yfl4arhb2711"]
+
+[ext_resource type="Script" uid="uid://c0glo5vf373ry" path="res://Fishing/area_fishing.gd" id="1_ynu5y"]
+
+[node name="AreaFishing" type="Area2D"]
+script = ExtResource("1_ynu5y")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

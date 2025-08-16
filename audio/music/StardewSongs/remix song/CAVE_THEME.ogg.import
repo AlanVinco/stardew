@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c0rj53sr2psq"
+path="res://.godot/imported/CAVE_THEME.ogg-07b61234c23912579d227e9c55aad17d.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/StardewSongs/remix song/CAVE_THEME.ogg"
+dest_files=["res://.godot/imported/CAVE_THEME.ogg-07b61234c23912579d227e9c55aad17d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

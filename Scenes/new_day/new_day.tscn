@@ -1,0 +1,62 @@
+[gd_scene load_steps=4 format=3 uid="uid://c47yn2hsfa0gp"]
+
+[ext_resource type="Script" uid="uid://bljtpmwnyqogp" path="res://Scenes/new_day/new_day.gd" id="1_4x4lv"]
+[ext_resource type="VideoStream" uid="uid://kbcdsalmsp1n" path="res://video/Jagged-wave_pink01.ogv" id="2_4x4lv"]
+[ext_resource type="Theme" uid="uid://xrt7f1h41bk1" path="res://Scenes/UI/button_talk.tres" id="3_kb363"]
+
+[node name="new_day" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4x4lv")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_4x4lv")
+autoplay = true
+loop = true
+
+[node name="lbl_day" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -7.0
+offset_right = 20.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 100
+text = "txt_day"
+
+[node name="btn_nex" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -183.5
+offset_top = 60.0
+offset_right = 183.5
+offset_bottom = 152.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_kb363")
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 80
+text = "txt_next"
+
+[connection signal="pressed" from="btn_nex" to="." method="_on_btn_nex_pressed"]

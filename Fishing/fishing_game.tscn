@@ -1,0 +1,166 @@
+[gd_scene load_steps=20 format=3 uid="uid://bp7nxjxqm53rm"]
+
+[ext_resource type="Script" uid="uid://pi6trc5br0en" path="res://Fishing/fishing_game.gd" id="1_rg1tl"]
+[ext_resource type="Texture2D" uid="uid://kb6ea21vfs8l" path="res://Assets/Fishing/fish1.png" id="1_voh27"]
+[ext_resource type="Texture2D" uid="uid://oqdyem0x0pk4" path="res://Assets/Fishing/marco_fish_bg.png" id="2_ccy0x"]
+[ext_resource type="Texture2D" uid="uid://bsf7csqrrw1rf" path="res://Assets/Fishing/bg_water_fish.png" id="2_s3s0p"]
+[ext_resource type="Script" uid="uid://cppjfpo5ryyia" path="res://Fishing/ObstacleSpawner.gd" id="3_xy2t8"]
+[ext_resource type="PackedScene" uid="uid://88b7w60mvlyx" path="res://Fishing/obstacle.tscn" id="4_hwtya"]
+[ext_resource type="AudioStream" uid="uid://c6tvhfygwloj4" path="res://audio/sound/stardew/loop_pescar.ogg" id="7_fku6e"]
+[ext_resource type="AudioStream" uid="uid://c0ab33qpfvy3h" path="res://audio/sound/stardew/pescar_jalar.ogg" id="8_s5gun"]
+[ext_resource type="Texture2D" uid="uid://b5l5p3kryi6o" path="res://Assets/Fishing/fish_1portrat.png" id="9_1qcuk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_voh27"]
+atlas = ExtResource("1_voh27")
+region = Rect2(0, 0, 58, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rg1tl"]
+atlas = ExtResource("1_voh27")
+region = Rect2(58, 0, 58, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xy2t8"]
+atlas = ExtResource("1_voh27")
+region = Rect2(116, 0, 58, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwtya"]
+atlas = ExtResource("1_voh27")
+region = Rect2(174, 0, 58, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s3s0p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_voh27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rg1tl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xy2t8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwtya")
+}],
+"loop": true,
+"name": &"swim",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rg1tl"]
+size = Vector2(49, 39)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1qcuk"]
+bg_color = Color(0, 0, 0, 0.792157)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s5gun"]
+bg_color = Color(0.170309, 0.721939, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwtya"]
+size = Vector2(20, 186)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s3s0p"]
+size = Vector2(20, 195)
+
+[node name="FishingGame" type="Node2D"]
+z_index = 11
+script = ExtResource("1_rg1tl")
+
+[node name="BgWaterFish2" type="Sprite2D" parent="."]
+position = Vector2(177, 93)
+texture = ExtResource("2_ccy0x")
+
+[node name="Control" type="Control" parent="."]
+clip_contents = true
+custom_minimum_size = Vector2(355, 186)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Parallax2D" type="Parallax2D" parent="Control"]
+repeat_size = Vector2(355, 0)
+ignore_camera_scroll = true
+
+[node name="BgWaterFish" type="Sprite2D" parent="Control/Parallax2D"]
+position = Vector2(178, 93)
+texture = ExtResource("2_s3s0p")
+
+[node name="FishingLine" type="Line2D" parent="."]
+points = PackedVector2Array(67, 75, 131, 0)
+width = 1.0
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+offset_right = 319.0
+offset_bottom = 185.0
+color = Color(0.231054, 0.736556, 1, 1)
+
+[node name="FishPlayer" type="Area2D" parent="."]
+position = Vector2(54, 66)
+collision_layer = 128
+collision_mask = 256
+
+[node name="FishAnimations" type="AnimatedSprite2D" parent="FishPlayer"]
+sprite_frames = SubResource("SpriteFrames_s3s0p")
+animation = &"swim"
+frame = 2
+frame_progress = 0.12228
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FishPlayer"]
+position = Vector2(-1.5, -2.5)
+shape = SubResource("RectangleShape2D_rg1tl")
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+offset_left = 3.0
+offset_top = -1.0
+offset_right = 25.0
+offset_bottom = 185.0
+theme_override_styles/background = SubResource("StyleBoxFlat_1qcuk")
+theme_override_styles/fill = SubResource("StyleBoxFlat_s5gun")
+value = 50.0
+fill_mode = 3
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="obstacle_timer" type="Timer" parent="."]
+
+[node name="ObstacleGeneratior" type="Node2D" parent="."]
+script = ExtResource("3_xy2t8")
+obstacle_scene = ExtResource("4_hwtya")
+
+[node name="Timer" type="Timer" parent="ObstacleGeneratior"]
+autostart = true
+
+[node name="SpawnArea" type="Area2D" parent="ObstacleGeneratior"]
+position = Vector2(318, 91)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ObstacleGeneratior/SpawnArea"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_hwtya")
+debug_color = Color(0.675862, 0.506107, 1.92523e-07, 0.42)
+
+[node name="AreaEnd" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaEnd"]
+position = Vector2(0, 87.5)
+shape = SubResource("RectangleShape2D_s3s0p")
+debug_color = Color(0.986903, 0, 0.318732, 0.42)
+
+[node name="AudioPescar" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_fku6e")
+autoplay = true
+parameters/looping = true
+
+[node name="PescaJalar" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_s5gun")
+
+[node name="FishPortrat" type="Sprite2D" parent="."]
+self_modulate = Color(0.720467, 0.720468, 0.720467, 1)
+position = Vector2(14, -18)
+texture = ExtResource("9_1qcuk")
+
+[connection signal="area_entered" from="FishPlayer" to="." method="_on_fish_player_area_entered"]
+[connection signal="timeout" from="ObstacleGeneratior/Timer" to="ObstacleGeneratior" method="_on_timer_timeout"]
+[connection signal="area_entered" from="AreaEnd" to="." method="_on_area_end_area_entered"]

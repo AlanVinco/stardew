@@ -7,6 +7,8 @@ extends Node2D
 @export var item_name = ""
 @export var item_texture: Texture
 @export var item_effect = ""
+@export var stackeable = true
+@export var durability = 0
 var scene_path: String = "res://Scenes/Inventory_Item.tscn"
 
 signal picked_item
@@ -37,12 +39,21 @@ func pickup_item():
 		"name": item_name,
 		"effect": item_effect,
 		"texture": item_texture,
-		"scene_path": scene_path
+		"scene_path": scene_path,
+		"stackeable": stackeable, # ← nuevo campo por defecto
+		"durability": null  # ← null por defecto, lo puedes ignorar si no aplica
 	}
+# Si este nodo tiene `durability`, lo agregamos al diccionario
+	if has_meta("durability"):
+		item["durability"] = get_meta("durability")
+		item["max_durability"] = item["durability"]  # Establecer como valor inicial
+
+	
 	if Global.player_node:
 		Global.add_item(item, false)
 		picked_item.emit()
 		self.queue_free()
+
 
 # If player is in range, show UI and make item pickable
 func _on_area_2d_body_entered(body):

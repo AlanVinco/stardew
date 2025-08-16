@@ -6,10 +6,10 @@ extends Control
 var dragged_slot = null
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func _ready():
 	Global.inventory_updated.connect(update_hotbar_ui)
+	Global.hotbar_updated.connect(update_hotbar_ui) # 👈
 	update_hotbar_ui()
-
 
 func update_hotbar_ui():
 	clear_hotbar_container()
@@ -96,33 +96,34 @@ func _input(event):
 			toggle_panel(number)
 
 func toggle_panel(panel_number: int):
+	##ESTE SE ACTIVA AL USAR LAS TECLAS DE LOS NUMEROS
 	if panel_number == 1:
-		hotbar_container.get_children()[0].outer_border.modulate = Color("852e00")
-		hotbar_container.get_children()[1].outer_border.modulate = Color("98eecc")
-		hotbar_container.get_children()[2].outer_border.modulate = Color("98eecc")
-		hotbar_container.get_children()[3].outer_border.modulate = Color("98eecc")
-		hotbar_container.get_children()[4].outer_border.modulate = Color("98eecc")
+		hotbar_container.get_children()[0].outer_border.modulate = Color("ff0000")
+		hotbar_container.get_children()[1].outer_border.modulate = Color("000000")
+		hotbar_container.get_children()[2].outer_border.modulate = Color("000000")
+		hotbar_container.get_children()[3].outer_border.modulate = Color("000000")
+		hotbar_container.get_children()[4].outer_border.modulate = Color("000000")
 	if panel_number == 2:
-		hotbar_container.get_children()[1].outer_border.modulate = Color("852e00")
-		hotbar_container.get_children()[0].outer_border.modulate = Color("98eecc")
-		hotbar_container.get_children()[2].outer_border.modulate = Color("98eecc")
-		hotbar_container.get_children()[3].outer_border.modulate = Color("98eecc")
-		hotbar_container.get_children()[4].outer_border.modulate = Color("98eecc")
+		hotbar_container.get_children()[1].outer_border.modulate = Color("ff0000")
+		hotbar_container.get_children()[0].outer_border.modulate = Color("000000")
+		hotbar_container.get_children()[2].outer_border.modulate = Color("000000")
+		hotbar_container.get_children()[3].outer_border.modulate = Color("000000")
+		hotbar_container.get_children()[4].outer_border.modulate = Color("000000")
 	if panel_number == 3:
-		hotbar_container.get_children()[2].outer_border.modulate = Color("852e00")
-		hotbar_container.get_children()[1].outer_border.modulate = Color("98eecc")
-		hotbar_container.get_children()[0].outer_border.modulate = Color("98eecc")
-		hotbar_container.get_children()[3].outer_border.modulate = Color("98eecc")
-		hotbar_container.get_children()[4].outer_border.modulate = Color("98eecc")
+		hotbar_container.get_children()[2].outer_border.modulate = Color("ff0000")
+		hotbar_container.get_children()[1].outer_border.modulate = Color("000000")
+		hotbar_container.get_children()[0].outer_border.modulate = Color("000000")
+		hotbar_container.get_children()[3].outer_border.modulate = Color("000000")
+		hotbar_container.get_children()[4].outer_border.modulate = Color("000000")
 	if panel_number == 4:
-		hotbar_container.get_children()[3].outer_border.modulate = Color("852e00")
-		hotbar_container.get_children()[1].outer_border.modulate = Color("98eecc")
-		hotbar_container.get_children()[2].outer_border.modulate = Color("98eecc")
-		hotbar_container.get_children()[0].outer_border.modulate = Color("98eecc")
-		hotbar_container.get_children()[4].outer_border.modulate = Color("98eecc")
+		hotbar_container.get_children()[3].outer_border.modulate = Color("ff0000")
+		hotbar_container.get_children()[1].outer_border.modulate = Color("000000")
+		hotbar_container.get_children()[2].outer_border.modulate = Color("000000")
+		hotbar_container.get_children()[0].outer_border.modulate = Color("000000")
+		hotbar_container.get_children()[4].outer_border.modulate = Color("000000")
 	if panel_number == 5:
-		hotbar_container.get_children()[4].outer_border.modulate = Color("852e00")
-		hotbar_container.get_children()[1].outer_border.modulate = Color("98eecc")
-		hotbar_container.get_children()[2].outer_border.modulate = Color("98eecc")
-		hotbar_container.get_children()[3].outer_border.modulate = Color("98eecc")
-		hotbar_container.get_children()[0].outer_border.modulate = Color("98eecc")
+		hotbar_container.get_children()[4].outer_border.modulate = Color("ff0000")
+		hotbar_container.get_children()[1].outer_border.modulate = Color("000000")
+		hotbar_container.get_children()[2].outer_border.modulate = Color("000000")
+		hotbar_container.get_children()[3].outer_border.modulate = Color("000000")
+		hotbar_container.get_children()[0].outer_border.modulate = Color("000000")

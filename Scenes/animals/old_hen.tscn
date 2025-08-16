@@ -1,0 +1,142 @@
+[gd_scene load_steps=19 format=3 uid="uid://co53rwyuye8ss"]
+
+[ext_resource type="PackedScene" uid="uid://ddcictqeobwth" path="res://Scenes/animals/animal.tscn" id="1_71wdk"]
+[ext_resource type="Texture2D" uid="uid://y72lqnj0nvm0" path="res://Assets/animals/old_gallina-Sheet.png" id="2_2ei5r"]
+[ext_resource type="AudioStream" uid="uid://5yokgfxo7tii" path="res://audio/sound/stardew/gallina_sound.ogg" id="3_dnv00"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dnv00"]
+atlas = ExtResource("2_2ei5r")
+region = Rect2(0, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwhxk"]
+atlas = ExtResource("2_2ei5r")
+region = Rect2(55, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gptjj"]
+atlas = ExtResource("2_2ei5r")
+region = Rect2(110, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xl6n"]
+atlas = ExtResource("2_2ei5r")
+region = Rect2(165, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6q13s"]
+atlas = ExtResource("2_2ei5r")
+region = Rect2(440, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t7vlc"]
+atlas = ExtResource("2_2ei5r")
+region = Rect2(495, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2pdba"]
+atlas = ExtResource("2_2ei5r")
+region = Rect2(550, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xytht"]
+atlas = ExtResource("2_2ei5r")
+region = Rect2(605, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yi1op"]
+atlas = ExtResource("2_2ei5r")
+region = Rect2(660, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7jsf"]
+atlas = ExtResource("2_2ei5r")
+region = Rect2(220, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thxvc"]
+atlas = ExtResource("2_2ei5r")
+region = Rect2(275, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f23hh"]
+atlas = ExtResource("2_2ei5r")
+region = Rect2(330, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nupck"]
+atlas = ExtResource("2_2ei5r")
+region = Rect2(385, 0, 55, 68)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bwhxk"]
+animations = [{
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_dnv00")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwhxk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gptjj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xl6n")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_6q13s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t7vlc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2pdba")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xytht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yi1op")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7jsf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thxvc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f23hh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nupck")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_gptjj"]
+polygon = PackedVector2Array(-15, 12, 12, 13, 14, 20, -13, 22)
+
+[node name="OLD HEN" instance=ExtResource("1_71wdk")]
+animal_name = "OLD HEN"
+gender = "FEMALE"
+
+[node name="Animations" type="AnimatedSprite2D" parent="." index="2"]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_bwhxk")
+animation = &"idle"
+
+[node name="Label" type="Label" parent="Animations" index="0"]
+offset_left = -19.0
+offset_top = 32.0
+offset_right = 21.0
+offset_bottom = 46.0
+text = "ID"
+metadata/_edit_use_anchors_ = true
+
+[node name="Sombra" type="LightOccluder2D" parent="." index="3"]
+position = Vector2(0, -2)
+occluder = SubResource("OccluderPolygon2D_gptjj")
+
+[node name="AnimalSound" type="AudioStreamPlayer2D" parent="." index="4"]
+stream = ExtResource("3_dnv00")
+volume_db = -10.895

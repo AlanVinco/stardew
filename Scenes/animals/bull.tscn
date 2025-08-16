@@ -1,0 +1,155 @@
+[gd_scene load_steps=21 format=3 uid="uid://doy1pk7khwjm2"]
+
+[ext_resource type="PackedScene" uid="uid://ddcictqeobwth" path="res://Scenes/animals/animal.tscn" id="1_hwkkr"]
+[ext_resource type="Texture2D" uid="uid://c78k2pm2wci0b" path="res://Assets/animals/toro-Sheet.png" id="2_hwkkr"]
+[ext_resource type="AudioStream" uid="uid://7fv7ye1x37dd" path="res://audio/sound/stardew/toro_sound.ogg" id="3_hwkkr"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_3osn4"]
+polygon = PackedVector2Array(-15, 12, 12, 13, 14, 20, -13, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_da0ft"]
+atlas = ExtResource("2_hwkkr")
+region = Rect2(0, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_528nh"]
+atlas = ExtResource("2_hwkkr")
+region = Rect2(55, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3osn4"]
+atlas = ExtResource("2_hwkkr")
+region = Rect2(110, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0r83m"]
+atlas = ExtResource("2_hwkkr")
+region = Rect2(165, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqvey"]
+atlas = ExtResource("2_hwkkr")
+region = Rect2(550, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sumf4"]
+atlas = ExtResource("2_hwkkr")
+region = Rect2(605, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84etn"]
+atlas = ExtResource("2_hwkkr")
+region = Rect2(660, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7heh"]
+atlas = ExtResource("2_hwkkr")
+region = Rect2(715, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h83a2"]
+atlas = ExtResource("2_hwkkr")
+region = Rect2(770, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvu2b"]
+atlas = ExtResource("2_hwkkr")
+region = Rect2(220, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_do1qq"]
+atlas = ExtResource("2_hwkkr")
+region = Rect2(275, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yh6o6"]
+atlas = ExtResource("2_hwkkr")
+region = Rect2(330, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smyyx"]
+atlas = ExtResource("2_hwkkr")
+region = Rect2(385, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5xfo"]
+atlas = ExtResource("2_hwkkr")
+region = Rect2(440, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n5euq"]
+atlas = ExtResource("2_hwkkr")
+region = Rect2(495, 0, 55, 68)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0r83m"]
+animations = [{
+"frames": [{
+"duration": 7.0,
+"texture": SubResource("AtlasTexture_da0ft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_528nh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3osn4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0r83m")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqvey")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sumf4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_84etn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b7heh")
+}, {
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_h83a2")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvu2b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_do1qq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yh6o6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smyyx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5xfo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n5euq")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 12.0
+}]
+
+[node name="Bull" instance=ExtResource("1_hwkkr")]
+animal_name = "BULL"
+
+[node name="Sombra" type="LightOccluder2D" parent="." index="1"]
+position = Vector2(0, -2)
+occluder = SubResource("OccluderPolygon2D_3osn4")
+
+[node name="Animations" type="AnimatedSprite2D" parent="." index="3"]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_0r83m")
+animation = &"idle"
+
+[node name="Label" type="Label" parent="Animations" index="0"]
+offset_left = -19.0
+offset_top = 32.0
+offset_right = 21.0
+offset_bottom = 46.0
+text = "ID"
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimalSound" type="AudioStreamPlayer2D" parent="." index="6"]
+stream = ExtResource("3_hwkkr")
+volume_db = -10.895

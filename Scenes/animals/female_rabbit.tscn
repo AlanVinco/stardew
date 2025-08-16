@@ -1,0 +1,135 @@
+[gd_scene load_steps=18 format=3 uid="uid://cla4tqy6tx340"]
+
+[ext_resource type="PackedScene" uid="uid://ddcictqeobwth" path="res://Scenes/animals/animal.tscn" id="1_tjuno"]
+[ext_resource type="Texture2D" uid="uid://bxiyckec1n4l0" path="res://Assets/animals/conejo woman-Sheet.png" id="2_m5rjw"]
+[ext_resource type="AudioStream" uid="uid://ctov7bsxx6tuw" path="res://audio/sound/stardew/baby_rabbit_sound.ogg" id="3_iis44"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_i4xu3"]
+polygon = PackedVector2Array(-15, 12, 12, 13, 14, 20, -13, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5fo3e"]
+atlas = ExtResource("2_m5rjw")
+region = Rect2(0, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmpss"]
+atlas = ExtResource("2_m5rjw")
+region = Rect2(55, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwr78"]
+atlas = ExtResource("2_m5rjw")
+region = Rect2(110, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hyik6"]
+atlas = ExtResource("2_m5rjw")
+region = Rect2(165, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oad61"]
+atlas = ExtResource("2_m5rjw")
+region = Rect2(385, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eifkt"]
+atlas = ExtResource("2_m5rjw")
+region = Rect2(440, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbv5u"]
+atlas = ExtResource("2_m5rjw")
+region = Rect2(495, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n64vu"]
+atlas = ExtResource("2_m5rjw")
+region = Rect2(550, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rl7ri"]
+atlas = ExtResource("2_m5rjw")
+region = Rect2(605, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olrbg"]
+atlas = ExtResource("2_m5rjw")
+region = Rect2(220, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3bmi7"]
+atlas = ExtResource("2_m5rjw")
+region = Rect2(275, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mybyp"]
+atlas = ExtResource("2_m5rjw")
+region = Rect2(330, 0, 55, 68)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m5rjw"]
+animations = [{
+"frames": [{
+"duration": 7.0,
+"texture": SubResource("AtlasTexture_5fo3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmpss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uwr78")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hyik6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_oad61")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eifkt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gbv5u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n64vu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rl7ri")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_olrbg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3bmi7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mybyp")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 12.0
+}]
+
+[node name="FEMALE RABBIT" instance=ExtResource("1_tjuno")]
+animal_name = "FEMALE RABBIT"
+gender = "FEMALE"
+
+[node name="Sombra" type="LightOccluder2D" parent="." index="0"]
+position = Vector2(0, -2)
+occluder = SubResource("OccluderPolygon2D_i4xu3")
+
+[node name="Animations" type="AnimatedSprite2D" parent="." index="3"]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_m5rjw")
+animation = &"walk"
+
+[node name="Label" type="Label" parent="Animations" index="0"]
+offset_left = -19.0
+offset_top = 32.0
+offset_right = 21.0
+offset_bottom = 46.0
+text = "ID"
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimalSound" type="AudioStreamPlayer2D" parent="." index="6"]
+stream = ExtResource("3_iis44")
+volume_db = -10.895

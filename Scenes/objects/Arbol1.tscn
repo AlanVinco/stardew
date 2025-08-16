@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://xvfuisvpang"]
+
+[ext_resource type="PackedScene" uid="uid://iwj132reafb3" path="res://Scenes/objects/tree.tscn" id="1_kk1ds"]
+[ext_resource type="Texture2D" uid="uid://c6kxjoq8d535i" path="res://Assets/tiles/Size_04.png" id="2_l5fi5"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_l5fi5"]
+polygon = PackedVector2Array(-6, 15, 22, 15, 22, 22, -6, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nryd"]
+atlas = ExtResource("2_l5fi5")
+region = Rect2(2.69655, 1.12116, 74.4568, 127.123)
+
+[node name="Tree" instance=ExtResource("1_kk1ds")]
+
+[node name="Sombra" type="LightOccluder2D" parent="." index="0"]
+position = Vector2(-10, 11)
+occluder = SubResource("OccluderPolygon2D_l5fi5")
+
+[node name="TreeNormal" type="Sprite2D" parent="." index="1"]
+position = Vector2(0, -32)
+texture = SubResource("AtlasTexture_2nryd")
+
+[node name="CPUParticles2D" parent="." index="2"]
+position = Vector2(0, -1)
+
+[node name="Area2D" parent="." index="4"]
+position = Vector2(0, -26)

@@ -1,0 +1,132 @@
+[gd_scene load_steps=18 format=3 uid="uid://rrqipsnwyjv0"]
+
+[ext_resource type="PackedScene" uid="uid://ddcictqeobwth" path="res://Scenes/animals/animal.tscn" id="1_fvg7t"]
+[ext_resource type="Texture2D" uid="uid://dhihnrpcvcioy" path="res://Assets/animals/pollito.png" id="2_5nl7e"]
+[ext_resource type="AudioStream" uid="uid://c2nss67gq3pbo" path="res://audio/sound/stardew/baby_chicken_sound.ogg" id="3_xqpbq"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_5nl7e"]
+polygon = PackedVector2Array(-6, 15, 9, 15, 9, 22, -6, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rt3y"]
+atlas = ExtResource("2_5nl7e")
+region = Rect2(0, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egcrx"]
+atlas = ExtResource("2_5nl7e")
+region = Rect2(25, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d06cx"]
+atlas = ExtResource("2_5nl7e")
+region = Rect2(50, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mt03c"]
+atlas = ExtResource("2_5nl7e")
+region = Rect2(75, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wehv"]
+atlas = ExtResource("2_5nl7e")
+region = Rect2(200, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmui6"]
+atlas = ExtResource("2_5nl7e")
+region = Rect2(225, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfags"]
+atlas = ExtResource("2_5nl7e")
+region = Rect2(250, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wsq1n"]
+atlas = ExtResource("2_5nl7e")
+region = Rect2(275, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frtsk"]
+atlas = ExtResource("2_5nl7e")
+region = Rect2(100, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0eii"]
+atlas = ExtResource("2_5nl7e")
+region = Rect2(125, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_448fa"]
+atlas = ExtResource("2_5nl7e")
+region = Rect2(150, 0, 25, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_msfyj"]
+atlas = ExtResource("2_5nl7e")
+region = Rect2(175, 0, 25, 34)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5nl7e"]
+animations = [{
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_5rt3y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_egcrx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d06cx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mt03c")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0wehv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qmui6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfags")
+}, {
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_wsq1n")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frtsk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a0eii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_448fa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_msfyj")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 12.0
+}]
+
+[node name="BabyChicken" instance=ExtResource("1_fvg7t")]
+
+[node name="Sombra" type="LightOccluder2D" parent="." index="4"]
+position = Vector2(0, -2)
+occluder = SubResource("OccluderPolygon2D_5nl7e")
+
+[node name="Animations" type="AnimatedSprite2D" parent="." index="5"]
+sprite_frames = SubResource("SpriteFrames_5nl7e")
+animation = &"walk"
+
+[node name="Label" type="Label" parent="Animations" index="0"]
+offset_left = -19.0
+offset_top = 19.0
+offset_right = 21.0
+offset_bottom = 33.0
+text = "ID"
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimalSound" type="AudioStreamPlayer2D" parent="." index="6"]
+stream = ExtResource("3_xqpbq")
+volume_db = -10.895

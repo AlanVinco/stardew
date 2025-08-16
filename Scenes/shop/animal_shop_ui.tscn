@@ -1,0 +1,284 @@
+[gd_scene load_steps=17 format=3 uid="uid://cubol1vrprhox"]
+
+[ext_resource type="Script" uid="uid://d3bmli836u7ko" path="res://Scenes/shop/animal_shop_ui.gd" id="1_hedmk"]
+[ext_resource type="Texture2D" uid="uid://dty5a4gw80j8e" path="res://Assets/shop/animal_girl_shop.png" id="2_831v3"]
+[ext_resource type="Theme" uid="uid://xrt7f1h41bk1" path="res://Scenes/UI/button_talk.tres" id="2_hedmk"]
+[ext_resource type="Texture2D" uid="uid://gq0lylnw1nyq" path="res://Assets/shop/animal_shop_bg.png" id="2_qkfg5"]
+[ext_resource type="Texture2D" uid="uid://be6r4113fj1v2" path="res://Assets/items/item_chiken.png" id="3_4w38c"]
+[ext_resource type="Theme" uid="uid://bw01624xv5fyd" path="res://Scenes/UI/animal_shop_buttoni.tres" id="4_uqx3o"]
+[ext_resource type="Texture2D" uid="uid://bsxyj4w6e65a4" path="res://Assets/items/item_baby_cow.png" id="6_h02tv"]
+[ext_resource type="Texture2D" uid="uid://ce3n0ncbbkcdt" path="res://Assets/items/item_baby_conejo.png" id="7_e6jih"]
+[ext_resource type="Texture2D" uid="uid://b6ix3446hlnms" path="res://Assets/items/item_baby_snake.png" id="8_20i86"]
+[ext_resource type="Texture2D" uid="uid://63l0rcv706qf" path="res://Assets/items/item_animal_food.png" id="9_r107i"]
+[ext_resource type="Texture2D" uid="uid://3y2aod4fn2x1" path="res://Assets/items/item_baby_axolote.png" id="10_rdqj8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h02tv"]
+atlas = ExtResource("2_831v3")
+region = Rect2(0, 0, 48, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6jih"]
+atlas = ExtResource("2_831v3")
+region = Rect2(48, 0, 48, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20i86"]
+atlas = ExtResource("2_831v3")
+region = Rect2(96, 0, 48, 53)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r107i"]
+animations = [{
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_h02tv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6jih")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20i86")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7rfds"]
+size = Vector2(64, 58)
+
+[node name="animal_shop_ui" type="Node2D"]
+script = ExtResource("1_hedmk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_r107i")
+animation = &"idle"
+frame_progress = 0.314705
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="bg" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_qkfg5")
+
+[node name="ShopContainer" type="GridContainer" parent="CanvasLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -49.0
+offset_right = 123.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 5
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/ShopContainer"]
+layout_mode = 2
+texture = ExtResource("3_4w38c")
+
+[node name="ShopContainer2" type="GridContainer" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.109375
+anchor_top = 0.227778
+anchor_right = 0.884375
+anchor_bottom = 0.761111
+grow_horizontal = 2
+grow_vertical = 2
+columns = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/ShopContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("3_4w38c")
+expand_mode = 2
+
+[node name="btn_chicken" type="Button" parent="CanvasLayer/ShopContainer2/TextureRect"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -22.0
+offset_right = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("4_uqx3o")
+text = "$ 800"
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/ShopContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("6_h02tv")
+expand_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/ShopContainer2/TextureRect2"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -56.5
+offset_top = -33.0
+offset_right = 56.5
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("4_uqx3o")
+text = "$ 1500"
+
+[node name="TextureRect7" type="TextureRect" parent="CanvasLayer/ShopContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("7_e6jih")
+expand_mode = 2
+
+[node name="btn_rabbit" type="Button" parent="CanvasLayer/ShopContainer2/TextureRect7"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -56.5
+offset_top = -33.0
+offset_right = 56.5
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("4_uqx3o")
+text = "$ 1000"
+
+[node name="TextureRect8" type="TextureRect" parent="CanvasLayer/ShopContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("8_20i86")
+expand_mode = 2
+
+[node name="btn_snake" type="Button" parent="CanvasLayer/ShopContainer2/TextureRect8"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -56.5
+offset_top = -33.0
+offset_right = 56.5
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("4_uqx3o")
+text = "$ 1800"
+
+[node name="TextureRect9" type="TextureRect" parent="CanvasLayer/ShopContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("9_r107i")
+expand_mode = 2
+
+[node name="btn_food" type="Button" parent="CanvasLayer/ShopContainer2/TextureRect9"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -56.5
+offset_top = -33.0
+offset_right = 56.5
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("4_uqx3o")
+text = "$ 100"
+
+[node name="TextureRect10" type="TextureRect" parent="CanvasLayer/ShopContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("10_rdqj8")
+expand_mode = 2
+
+[node name="btn_axolo" type="Button" parent="CanvasLayer/ShopContainer2/TextureRect10"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -56.5
+offset_top = -33.0
+offset_right = 56.5
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("4_uqx3o")
+text = "$ 10000"
+
+[node name="btn_exit" type="Button" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.828125
+anchor_top = 0.783
+anchor_right = 0.912
+anchor_bottom = 0.889
+offset_left = -1.0
+offset_top = 57.06
+offset_right = 26.16
+offset_bottom = 75.98
+grow_horizontal = 0
+theme = ExtResource("2_hedmk")
+theme_override_font_sizes/font_size = 25
+text = "╰┈➤"
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_7rfds")
+
+[node name="btn_buy" type="Button" parent="."]
+visible = false
+offset_left = -26.0
+offset_top = -45.0
+offset_right = 27.0
+offset_bottom = -27.0
+theme = ExtResource("2_hedmk")
+text = "btn_buy"
+
+[node name="btn_talk" type="Button" parent="."]
+visible = false
+offset_left = -26.0
+offset_top = -68.0
+offset_right = 27.0
+offset_bottom = -50.0
+theme = ExtResource("2_hedmk")
+text = "txt_talk"
+
+[connection signal="pressed" from="CanvasLayer/ShopContainer2/TextureRect/btn_chicken" to="." method="_on_btn_chicken_pressed"]
+[connection signal="pressed" from="CanvasLayer/ShopContainer2/TextureRect2/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/ShopContainer2/TextureRect7/btn_rabbit" to="." method="_on_btn_rabbit_pressed"]
+[connection signal="pressed" from="CanvasLayer/ShopContainer2/TextureRect8/btn_snake" to="." method="_on_btn_snake_pressed"]
+[connection signal="pressed" from="CanvasLayer/ShopContainer2/TextureRect9/btn_food" to="." method="_on_btn_food_pressed"]
+[connection signal="pressed" from="CanvasLayer/ShopContainer2/TextureRect10/btn_axolo" to="." method="_on_btn_axolo_pressed"]
+[connection signal="pressed" from="CanvasLayer/btn_exit" to="." method="_on_btn_exit_pressed"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="pressed" from="btn_buy" to="." method="_on_btn_buy_pressed"]
+[connection signal="pressed" from="btn_talk" to="." method="_on_btn_talk_pressed"]

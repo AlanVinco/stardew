@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b21xic7j8h71t"]
+
+[ext_resource type="Script" uid="uid://da8dho0j0e6u7" path="res://Scenes/UI/hearts_system.gd" id="1_hxpjb"]
+[ext_resource type="Texture2D" uid="uid://d2suw1lvd7o6c" path="res://Assets/hud/HEARTS/hearts_0.png" id="2_qgw8s"]
+
+[node name="HeartsSystem" type="Node2D"]
+script = ExtResource("1_hxpjb")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_qgw8s")

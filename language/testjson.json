@@ -1,0 +1,7 @@
+id,escena,personaje,emocion,image,es,en,respuestas_esp,respuestas_en,siguientes_ids,efectos,tiempo_typing
+TXT1,SALUDO1,Irla,NORMAL,bot.png,Hola como estas?,Hi how are u?,,,,,2
+TXT2,SALUDO1,Irla,NORMAL,bot.png,Excelente adios.,Excelente bye,,,,,2
+npc_Irla_angry1,npc_Irla_angry,Irla,NORMAL,bot.png,!!¿QUEEE?!! ,WHAT?!!,,,,,2
+npc_Irla_angry2,npc_Irla_angry,Irla,NORMAL,bot.png,!!¿ESTAS DEMENTE? !!,ARE YOU CRAZY?!!,,,,,2
+npc_Irla_angry3,npc_Irla_angry,Irla,NORMAL,bot.png,!!OLVIDALO!!!,FORGET IT!!!,,,,,2
+npc_Irla_angry4,npc_Irla_angry,Irla,NORMAL,bot.png,!! ME VOY ADIOS !!,!! I'M GOING BYE!!,,,,,2

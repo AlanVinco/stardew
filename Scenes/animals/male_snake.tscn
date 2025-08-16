@@ -1,0 +1,141 @@
+[gd_scene load_steps=19 format=3 uid="uid://14juhsp5eh7y"]
+
+[ext_resource type="PackedScene" uid="uid://ddcictqeobwth" path="res://Scenes/animals/animal.tscn" id="1_uok50"]
+[ext_resource type="Texture2D" uid="uid://c1qhomavagwy6" path="res://Assets/animals/mamba-Sheet.png" id="2_uok50"]
+[ext_resource type="AudioStream" uid="uid://duqf5cbmtspuk" path="res://audio/sound/stardew/baby_snake_sound.ogg" id="3_vjpiu"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_hscxt"]
+polygon = PackedVector2Array(-15, 12, 12, 13, 14, 20, -13, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x33md"]
+atlas = ExtResource("2_uok50")
+region = Rect2(0, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjpiu"]
+atlas = ExtResource("2_uok50")
+region = Rect2(55, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hscxt"]
+atlas = ExtResource("2_uok50")
+region = Rect2(110, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npy3m"]
+atlas = ExtResource("2_uok50")
+region = Rect2(165, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8tomj"]
+atlas = ExtResource("2_uok50")
+region = Rect2(385, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yrl4k"]
+atlas = ExtResource("2_uok50")
+region = Rect2(440, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3flvc"]
+atlas = ExtResource("2_uok50")
+region = Rect2(495, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6hq2"]
+atlas = ExtResource("2_uok50")
+region = Rect2(550, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nv3ng"]
+atlas = ExtResource("2_uok50")
+region = Rect2(605, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvkhc"]
+atlas = ExtResource("2_uok50")
+region = Rect2(220, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5lh4t"]
+atlas = ExtResource("2_uok50")
+region = Rect2(275, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6xlw"]
+atlas = ExtResource("2_uok50")
+region = Rect2(330, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glb7o"]
+atlas = ExtResource("2_uok50")
+region = Rect2(385, 0, 55, 68)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uok50"]
+animations = [{
+"frames": [{
+"duration": 7.0,
+"texture": SubResource("AtlasTexture_x33md")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vjpiu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hscxt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npy3m")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_8tomj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yrl4k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3flvc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6hq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nv3ng")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvkhc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5lh4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6xlw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_glb7o")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 12.0
+}]
+
+[node name="MALE SNAKE" instance=ExtResource("1_uok50")]
+animal_name = "MALE SNAKE"
+
+[node name="Sombra" type="LightOccluder2D" parent="." index="1"]
+position = Vector2(0, -2)
+occluder = SubResource("OccluderPolygon2D_hscxt")
+
+[node name="Animations" type="AnimatedSprite2D" parent="." index="3"]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_uok50")
+animation = &"walk"
+
+[node name="Label" type="Label" parent="Animations" index="0"]
+offset_left = -19.0
+offset_top = 32.0
+offset_right = 21.0
+offset_bottom = 46.0
+text = "ID"
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimalSound" type="AudioStreamPlayer2D" parent="." index="6"]
+stream = ExtResource("3_vjpiu")
+volume_db = -10.895

@@ -1,0 +1,74 @@
+[gd_scene load_steps=11 format=3 uid="uid://ydt61glkvuhy"]
+
+[ext_resource type="Script" uid="uid://clxfkktyveupo" path="res://Scenes/player/clickAnimationsgd.gd" id="1_exjrk"]
+[ext_resource type="Texture2D" uid="uid://bdlrhgsqdcpmo" path="res://Assets/ui/click_animation.png" id="2_drrlb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qaq2"]
+atlas = ExtResource("2_drrlb")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6yuet"]
+atlas = ExtResource("2_drrlb")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlos2"]
+atlas = ExtResource("2_drrlb")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4ht6"]
+atlas = ExtResource("2_drrlb")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ywcc"]
+atlas = ExtResource("2_drrlb")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqd6c"]
+atlas = ExtResource("2_drrlb")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u73sp"]
+atlas = ExtResource("2_drrlb")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nbwxs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0qaq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6yuet")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xlos2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4ht6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ywcc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqd6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u73sp")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"click",
+"speed": 12.0
+}]
+
+[node name="ClickAnimations" type="Node2D"]
+script = ExtResource("1_exjrk")
+
+[node name="ClickAnimation" type="AnimatedSprite2D" parent="."]
+z_index = 1000
+sprite_frames = SubResource("SpriteFrames_nbwxs")
+animation = &"click"
+frame = 7
+frame_progress = 1.0

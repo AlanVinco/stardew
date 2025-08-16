@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cslrceqosa5k2"
+path="res://.godot/imported/sacar piedra.ogg-165efcfe9f7c9a97707336ca8438371c.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/sound/stardew/golem/sacar piedra.ogg"
+dest_files=["res://.godot/imported/sacar piedra.ogg-165efcfe9f7c9a97707336ca8438371c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

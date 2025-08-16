@@ -1,0 +1,90 @@
+[gd_scene load_steps=13 format=3 uid="uid://cplfmq3mnukky"]
+
+[ext_resource type="PackedScene" uid="uid://bto1t7a3m1bi7" path="res://Scenes/Girls/girl.tscn" id="1_h5vc6"]
+[ext_resource type="Texture2D" uid="uid://cgxo662uxnupi" path="res://Assets/characters/Chizu/girl3-Sheet.png" id="2_jrkpf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_as0ri"]
+atlas = ExtResource("2_jrkpf")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_26frx"]
+atlas = ExtResource("2_jrkpf")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dff3w"]
+atlas = ExtResource("2_jrkpf")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xsbg"]
+atlas = ExtResource("2_jrkpf")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uji0v"]
+atlas = ExtResource("2_jrkpf")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yl0mn"]
+atlas = ExtResource("2_jrkpf")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3bbfc"]
+atlas = ExtResource("2_jrkpf")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2tqd"]
+atlas = ExtResource("2_jrkpf")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mpah7"]
+atlas = ExtResource("2_jrkpf")
+region = Rect2(384, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h5vc6"]
+animations = [{
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_as0ri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_26frx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dff3w")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3xsbg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uji0v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yl0mn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3bbfc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2tqd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpah7")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 9.0
+}]
+
+[node name="Girl3" instance=ExtResource("1_h5vc6")]
+npc_name = "npc_Chizu"
+
+[node name="Anim" type="AnimatedSprite2D" parent="." index="8"]
+sprite_frames = SubResource("SpriteFrames_h5vc6")
+animation = &"walk"
+
+[editable path="HeartsSystem"]
+[editable path="InventoryUI/InventoryUIGift"]

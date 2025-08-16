@@ -1,21 +1,17 @@
 extends Node2D
 
 # Variables con setters
+func _ready() -> void:
+	life = MAX_LIFE
+	energy = MAX_ENERGY
+	GlobalStats.change_armor.connect(check_armor_stats)
+
+
 @export var life: int = 100:
 	set(value):
 		life = value
 		emit_signal("stat_changed")
 		#emit_signal("stat_changed", "life", value)
-
-@export var damage: int = 5:
-	set(value):
-		damage = value
-		emit_signal("stat_changed")
-
-@export var armor: int = 0:
-	set(value):
-		armor = value
-		emit_signal("stat_changed")
 
 @export var speed: int = 200:
 	set(value):
@@ -55,6 +51,8 @@ extends Node2D
 ]
 
 ##--------------------------------------------NEW STATS
+@export var MAX_LIFE = 100
+@export var MAX_ENERGY = 100
 
 @export var item_selected: = "":
 	set(value):
@@ -93,6 +91,7 @@ extends Node2D
 
 # Función para avanzar el tiempo según la acción realizada
 signal playerNOEnergy 
+signal playerNOMana
 signal playerLocura
 signal havanyMoney
 signal player_action_signal
@@ -132,3 +131,27 @@ func expend_energy(value):
 	if energy <=0:
 		energy = 1
 		emit_signal("playerNOEnergy")
+		
+func expend_mana(value):
+	mana -=value
+	if mana <=0:
+		mana = 1
+		emit_signal("playerNoMana")
+
+func check_armor_stats():
+	if GlobalStats.armor == "PLANT ARMOR":
+		
+		MAX_ENERGY = 150
+		MAX_LIFE = 150
+		if Global.player_node:
+			Global.player_node.update_stats()
+		
+	else:
+		MAX_ENERGY = 100
+		MAX_LIFE = 100
+		if Global.player_node:
+			Global.player_node.update_stats()
+	
+	
+	
+		

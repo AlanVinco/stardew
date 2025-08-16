@@ -1,0 +1,141 @@
+[gd_scene load_steps=19 format=3 uid="uid://lquxobqpykk0"]
+
+[ext_resource type="PackedScene" uid="uid://ddcictqeobwth" path="res://Scenes/animals/animal.tscn" id="1_xbr84"]
+[ext_resource type="Texture2D" uid="uid://crargdpd66glp" path="res://Assets/animals/BABY COW-Sheet.png" id="2_vm5jw"]
+[ext_resource type="AudioStream" uid="uid://bpdlwbvg6cqk3" path="res://audio/sound/stardew/baby_cow_sound.ogg" id="3_vm5jw"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_mhwb2"]
+polygon = PackedVector2Array(-15, 12, 12, 13, 14, 20, -13, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pi7sc"]
+atlas = ExtResource("2_vm5jw")
+region = Rect2(0, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twc1k"]
+atlas = ExtResource("2_vm5jw")
+region = Rect2(55, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60u5m"]
+atlas = ExtResource("2_vm5jw")
+region = Rect2(110, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7m0c"]
+atlas = ExtResource("2_vm5jw")
+region = Rect2(165, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oq08m"]
+atlas = ExtResource("2_vm5jw")
+region = Rect2(440, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mk2d"]
+atlas = ExtResource("2_vm5jw")
+region = Rect2(495, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gyw3s"]
+atlas = ExtResource("2_vm5jw")
+region = Rect2(550, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mljm5"]
+atlas = ExtResource("2_vm5jw")
+region = Rect2(605, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68pjx"]
+atlas = ExtResource("2_vm5jw")
+region = Rect2(660, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n8jwk"]
+atlas = ExtResource("2_vm5jw")
+region = Rect2(220, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pw723"]
+atlas = ExtResource("2_vm5jw")
+region = Rect2(275, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0h2j"]
+atlas = ExtResource("2_vm5jw")
+region = Rect2(330, 0, 55, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqkwc"]
+atlas = ExtResource("2_vm5jw")
+region = Rect2(385, 0, 55, 68)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vm5jw"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_pi7sc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_twc1k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60u5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e7m0c")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_oq08m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8mk2d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gyw3s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mljm5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68pjx")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n8jwk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pw723")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0h2j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqkwc")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 12.0
+}]
+
+[node name="BABY COW" instance=ExtResource("1_xbr84")]
+animal_name = "BABY COW"
+
+[node name="Sombra" type="LightOccluder2D" parent="." index="2"]
+position = Vector2(0, -2)
+occluder = SubResource("OccluderPolygon2D_mhwb2")
+
+[node name="Animations" type="AnimatedSprite2D" parent="." index="3"]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_vm5jw")
+animation = &"idle"
+
+[node name="Label" type="Label" parent="Animations" index="0"]
+offset_left = -19.0
+offset_top = 32.0
+offset_right = 21.0
+offset_bottom = 46.0
+text = "ID"
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimalSound" type="AudioStreamPlayer2D" parent="." index="6"]
+stream = ExtResource("3_vm5jw")
+volume_db = -10.895

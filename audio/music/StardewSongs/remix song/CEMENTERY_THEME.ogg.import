@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://04316lm8dm07"
+path="res://.godot/imported/CEMENTERY_THEME.ogg-614c230d2adc45d54a4812f93839b8bb.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/StardewSongs/remix song/CEMENTERY_THEME.ogg"
+dest_files=["res://.godot/imported/CEMENTERY_THEME.ogg-614c230d2adc45d54a4812f93839b8bb.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

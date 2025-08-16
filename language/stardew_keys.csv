@@ -1,0 +1,65 @@
+id,es,en
+txt_press,Presiona,Press
+txt_load,Cargando...,Loading...
+txt_tuto1,Presiona para el siguiente diálogo.,Press for the next dialogue.
+btn_start,Empezar!,Start!
+txt_victory,🎉! VICTORIA !🎉,🎉! VICTORY !🎉
+txt_next,Siguiente,Next
+txt_restart,Reintentar,Restart
+btn_deny,Cancelar,Cancel
+txt_talk,Hablar,Talk
+txt_gift,Regalo,Gift
+txt_sex,Sexo,Sex
+txt_enter,Entrar,Enter
+txt_inventory,Inventario,Inventory
+txt_name,NOMBRE:,NAME:
+txt_type,TIPO:,TYPE:
+txt_effect,EFECTO:,EFFECT:
+btn_use,Usar,Use
+btn_assig,Asignar,Assign
+btn_drop,Soltar,Drop
+txt_press_e,"Presiona ""ESPACIO"" ","Press ""SPACE"""
+btn_gift,Regalar,Gift
+txt_quantity,Cantidad,Amount
+btn_craft,Craftear,Crafting
+btn_pescar,Pescar,Fishing
+btn_cook,Cocinar,Cooking
+Cost,Costo,Cost
+btn_sell,Vender,Sell
+txt_desasig,Desasignar,Unassign
+txt_asing,Assignar,Assign
+txt_sell_items,Vender Objetos,Sell Items
+btn_pick,Recoger,Pick
+btn_feed,Alimentar,Feed
+btn_buy,Comprar,Buy
+text_day,Dia,Day
+btn_sleep,Dormir,Sleep
+lbl_hp,HP,HP
+lbl_energy,Energia,Energy
+lbl_attack,Ataque,Attack
+btn_remove,Quitar,Remove
+btn_exit,Salir,Exit
+btn_sobre,Sobre ti,About you
+btn_regalo,¿Que cosas te gustan?❤️,What things do you like?❤️
+btn_estatua,¿Que significa la estatua?,What does the statue mean?
+btn_hombre,¿Donde estan los hombres?,Where are the men?
+btn_cita,¿Cita?❤️❤️,Date?❤️❤️
+btn_sex,¿Sexo?❤️❤️❤️❤️,Sex?❤️❤️❤️❤️
+btn_books,Libros,Books
+btn_kama1,Sex 1,Sex 1
+btn_kama2,Sex 2,Sex 2
+btn_kama3,Sex 3,Sex 3
+btn_kama4,Sex 4,Sex 4
+btn_kama5,Sex 5,Sex 5
+hover_kama1,"*1000$🪙
+*Derrotar Jefe 1","*1000$🪙
+*Defeat Boss 1"
+hover_kama2,"*10000$🪙
+*Derrotar Jefe 2","*10000$🪙
+*Defeat Boss 2"
+hover_kama3,"*100000$🪙
+*Derrotar Jefe 3","*100000$🪙
+*Defeat Boss 3"
+hover_kama4,"*1000000$🪙
+*Derrotar Jefe 4","*1000000$🪙
+*Defeat Boss 4"

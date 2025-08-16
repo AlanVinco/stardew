@@ -1,0 +1,138 @@
+[gd_scene load_steps=11 format=3 uid="uid://lvqk18nsmdro"]
+
+[ext_resource type="Script" uid="uid://bbwti4esykopr" path="res://Scenes/market/shop_ui.gd" id="1_7rfds"]
+[ext_resource type="Texture2D" uid="uid://ccf7b250xc8ax" path="res://Assets/shop/normal_shop_bg.png" id="2_xs1ey"]
+[ext_resource type="Texture2D" uid="uid://pc7ehk7lh3qi" path="res://Assets/shop/girl_shop.png" id="3_lv8g2"]
+[ext_resource type="Theme" uid="uid://xrt7f1h41bk1" path="res://Scenes/UI/button_talk.tres" id="4_d47gt"]
+[ext_resource type="PackedScene" uid="uid://dg6yqpbm7txbv" path="res://Scenes/shop/sell_container.tscn" id="5_fqvlg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7rfds"]
+size = Vector2(106, 77)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d47gt"]
+atlas = ExtResource("3_lv8g2")
+region = Rect2(0, 0, 66, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqvlg"]
+atlas = ExtResource("3_lv8g2")
+region = Rect2(66, 0, 66, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osvt5"]
+atlas = ExtResource("3_lv8g2")
+region = Rect2(132, 0, 66, 53)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q2jhv"]
+animations = [{
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_d47gt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqvlg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osvt5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}]
+
+[node name="shop_ui" type="Node2D"]
+script = ExtResource("1_7rfds")
+
+[node name="ShopCanvasLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="bg" type="TextureRect" parent="ShopCanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_xs1ey")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ShopCanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.328125
+anchor_top = 0.255556
+anchor_right = 0.63125
+anchor_bottom = 0.761111
+metadata/_edit_use_anchors_ = true
+
+[node name="ShopContainer" type="VBoxContainer" parent="ShopCanvasLayer/ScrollContainer"]
+layout_mode = 2
+
+[node name="btn_shop" type="Button" parent="ShopCanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.721875
+anchor_top = 0.638889
+anchor_right = 0.8875
+anchor_bottom = 0.761111
+theme = ExtResource("4_d47gt")
+theme_override_font_sizes/font_size = 50
+text = "btn_buy"
+metadata/_edit_use_anchors_ = true
+
+[node name="btn_exit" type="Button" parent="ShopCanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.828125
+anchor_top = 0.783
+anchor_right = 0.912
+anchor_bottom = 0.889
+offset_left = -1.0
+offset_top = 57.06
+offset_right = 26.16
+offset_bottom = 75.98
+grow_horizontal = 0
+theme = ExtResource("4_d47gt")
+theme_override_font_sizes/font_size = 25
+text = "╰┈➤"
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(3, -4)
+shape = SubResource("RectangleShape2D_7rfds")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_q2jhv")
+animation = &"idle"
+frame_progress = 0.206181
+
+[node name="OptionsContainer" type="VBoxContainer" parent="."]
+visible = false
+offset_left = -27.0
+offset_top = -90.0
+offset_right = 30.0
+offset_bottom = -16.0
+
+[node name="btn_talk" type="Button" parent="OptionsContainer"]
+layout_mode = 2
+theme = ExtResource("4_d47gt")
+text = "txt_talk"
+
+[node name="btn_buy" type="Button" parent="OptionsContainer"]
+layout_mode = 2
+theme = ExtResource("4_d47gt")
+text = "btn_buy"
+
+[node name="btn_sell" type="Button" parent="OptionsContainer"]
+layout_mode = 2
+theme = ExtResource("4_d47gt")
+text = "btn_sell"
+
+[node name="SellContainer" parent="." instance=ExtResource("5_fqvlg")]
+
+[connection signal="pressed" from="ShopCanvasLayer/btn_shop" to="." method="_on_btn_shop_pressed"]
+[connection signal="pressed" from="ShopCanvasLayer/btn_exit" to="." method="_on_btn_exit_pressed"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="pressed" from="OptionsContainer/btn_talk" to="." method="_on_btn_talk_pressed"]
+[connection signal="pressed" from="OptionsContainer/btn_buy" to="." method="_on_btn_buy_pressed"]
+[connection signal="pressed" from="OptionsContainer/btn_sell" to="." method="_on_btn_sell_pressed"]
+
+[editable path="SellContainer"]
+[editable path="SellContainer/CanvasLayer/InventoryUIShop"]

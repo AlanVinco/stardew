@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://mdkv1m4aunpt"
+path="res://.godot/imported/RANCH_THEME_remasted.ogg-3751bbe4b3266a8b9f7a0dc3b021ce5e.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/StardewSongs/remix song/RANCH_THEME_remasted.ogg"
+dest_files=["res://.godot/imported/RANCH_THEME_remasted.ogg-3751bbe4b3266a8b9f7a0dc3b021ce5e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
