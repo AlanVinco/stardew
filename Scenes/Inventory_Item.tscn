@@ -7,6 +7,7 @@
 [node name="Inventory_Item" type="Node2D" groups=["Items"]]
 script = ExtResource("1_ckp2a")
 durability = null
+max_durability = null
 
 [node name="Area2D" type="Area2D" parent="."]
 collision_layer = 16

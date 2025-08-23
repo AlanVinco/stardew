@@ -2,6 +2,7 @@ class_name GolemDieState
 extends State
 
 @export var actor: Golem
+@onready var golem: Golem = $"../.."
 
 @onready var animator: AnimatedSprite2D = $"../../animator"
 
@@ -15,6 +16,7 @@ func _ready() -> void:
 func _enter_state():
 	set_physics_process(true)
 	animator.play("die")
+	spawn_items()
 	if GlobalStats.crafting_phase == "madera":
 		GlobalStats.crafting_phase = "piedra"
 		Global.player_node.check_phase()
@@ -24,3 +26,7 @@ func _enter_state():
 	
 func _exit_state() -> void:
 	set_physics_process(false)
+
+func spawn_items():
+	for i in 20:
+		Global.spawn_item(Global.spawnable_items[0], golem.position)

@@ -1,7 +1,176 @@
 id,escena,personaje,emocion,image,es,en,respuestas_esp,respuestas_en,siguientes_ids,efectos,tiempo_typing
 TXT1,SALUDO1,Irla,NORMAL,bot.png,Hola como estas?,Hi how are u?,,,,,2
 TXT2,SALUDO1,Irla,NORMAL,bot.png,Excelente adios.,Excelente bye,,,,,2
-npc_Irla_angry1,npc_Irla_angry,Irla,NORMAL,bot.png,!!¿QUEEE?!! ,WHAT?!!,,,,,2
-npc_Irla_angry2,npc_Irla_angry,Irla,NORMAL,bot.png,!!¿ESTAS DEMENTE? !!,ARE YOU CRAZY?!!,,,,,2
-npc_Irla_angry3,npc_Irla_angry,Irla,NORMAL,bot.png,!!OLVIDALO!!!,FORGET IT!!!,,,,,2
-npc_Irla_angry4,npc_Irla_angry,Irla,NORMAL,bot.png,!! ME VOY ADIOS !!,!! I'M GOING BYE!!,,,,,2
+npc_Irla_angry1,npc_Irla_angry,Irla,NORMAL,bot.png,!! ¿QUEEE? !! ,WHAT?!!,,,,,2
+npc_Irla_angry2,npc_Irla_angry,Irla,NORMAL,bot.png,!! ¿ESTAS DEMENTE? !!,!! ARE YOU CRAZY? !!,,,,,2
+npc_Irla_angry3,npc_Irla_angry,Irla,NORMAL,bot.png,!! ¿CREES QUE ALGUIEN DE MI NIVEL SE METERIA CONTIGO? !!,!! DO YOU THINK SOMEONE ON MY LEVEL WOULD MESS WITH YOU? !!,,,,,
+npc_Irla_angry4,npc_Irla_angry,Irla,NORMAL,bot.png,!! OLVIDALO !!!,!! FORGET IT !!!,,,,,2
+npc_Irla_angry5,npc_Irla_angry,Irla,NORMAL,bot.png,!! ME VOY ADIOS !!,!! I'M GOING BYE !!,,,,,2
+,,,,,,,,,,,
+Havany_angry1,Havany_angry,Havany,NORMAL,bot.png,!! ¿QUE TE PASA ? !!,!! WHAT'S WRONG WITH YOU? !!,,,,,2
+Havany_angry2,Havany_angry,Havany,NORMAL,bot.png,!! ¿ ESTAS LOCO ? !!,!! ARE YOU CRAZY? !!,,,,,2
+Havany_angry3,Havany_angry,Havany,NORMAL,bot.png,!! ¿ QUE CLASE DE CHICA CREES QUE SOY ? !!,!! WHAT KIND OF GIRL DO YOU THINK I AM? !!,,,,,2
+Havany_angry4,Havany_angry,Havany,NORMAL,bot.png,Mejor vete... No quiero verte.,You better go... I don't want to see you.,,,,,2
+,,,,,,,,,,,
+npc_Chizu_angry1,npc_Chizu_angry,Chizu,NORMAL,bot.png,!! ¿QUE DICES? !!,!! WHAT ARE YOU SAYING? !!,,,,,2
+npc_Chizu_angry2,npc_Chizu_angry,Chizu,NORMAL,bot.png,!! Nisiquiera nos conocemos lo suficiente !!,!! We don't even know each other well enough !!,,,,,2
+npc_Chizu_angry3,npc_Chizu_angry,Chizu,NORMAL,bot.png,!! Yo no puedo estar con alguien asi !!,!! I can't be with someone like that !!,,,,,2
+npc_Chizu_angry4,npc_Chizu_angry,Chizu,NORMAL,bot.png,Mejor hablamos despues adios.,We'd better talk later bye.,,,,,2
+,,,,,,,,,,,
+npc_Stelyra_angry1,npc_Stelyra_angry,Stelyra,NORMAL,bot.png,!! ¿AH? !!,!! OH? !!,,,,,2
+npc_Stelyra_angry2,npc_Stelyra_angry,Stelyra,NORMAL,bot.png,!! ¿OSEA QUE SOLO ME HABLAS PARA ESO? !!,!! SO THAT'S ALL YOU'RE TALKING TO ME FOR? !!,,,,,2
+npc_Stelyra_angry3,npc_Stelyra_angry,Stelyra,NORMAL,bot.png,!! TE EQUIVOCAS DE MUJER CONMIGO !!,!! YOU'VE GOT THE WRONG WOMAN ABOUT ME !!,,,,,2
+npc_Stelyra_angry4,npc_Stelyra_angry,Stelyra,NORMAL,bot.png,!! SEGUIRE TRABAJANDO ADIOS.... !!,!! I'LL KEEP WORKING BYE.... !!,,,,,2
+,,,,,,,,,,,
+npc_Otziri_angry1,npc_Otziri_angry,Otziri,NORMAL,bot.png,!! ¿Q... QUE? !!,!! W... WHAT? !!,,,,,2
+npc_Otziri_angry2,npc_Otziri_angry,Otziri,NORMAL,bot.png,!! ¿QUE... ESTAS.... DICIENDO...? !!,!! WHAT... ARE YOU... SAYING...? !!,,,,,2
+npc_Otziri_angry3,npc_Otziri_angry,Otziri,NORMAL,bot.png,!! ¿PO... POR QUE.. ME DICES ESAS COSAS A MI? !!,!! W... WHY.. ARE YOU SAYING THOSE THINGS TO ME? !!,,,,,2
+npc_Otziri_angry4,npc_Otziri_angry,Otziri,NORMAL,bot.png,!! NO QUIERO VETE !!,!! I DON'T WANT TO GO !!,,,,,2
+,,,,,,,,,,,
+npc_Irla_saludo_normal1,npc_Irla_saludo_normal,Irla,NORMAL,bot.png,Hola,Hello,,,,,2
+npc_Irla_saludo_normal2,npc_Irla_saludo_normal,Irla,NORMAL,bot.png,¿Que quieres?,What do you want?,,,,,2
+npc_Irla_saludo_normal3,npc_Irla_saludo_normal,Irla,NORMAL,bot.png,Dime rapido por que tengo muchas cosas que hacer.,Tell me quickly because I have a lot of things to do.,,,,,2
+,,,,,,,,,,,
+Havany_saludo_normal1,Havany_saludo_normal,Havany,NORMAL,bot.png,Holaa,Hiiii,,,,,2
+Havany_saludo_normal2,Havany_saludo_normal,Havany,NORMAL,bot.png,¿Como estas?,How are u?,,,,,2
+Havany_saludo_normal3,Havany_saludo_normal,Havany,NORMAL,bot.png,¿Que necesitas?,What do you need?,,,,,2
+,,,,,,,,,,,
+npc_Chizu_saludo_normal1,npc_Chizu_saludo_normal,Chizu,NORMAL,bot.png,Holiitas,Heyy youuu,,,,,2
+npc_Chizu_saludo_normal2,npc_Chizu_saludo_normal,Chizu,NORMAL,bot.png,Te ves muy bien el dia de hoy.,You look great today.,,,,,2
+npc_Chizu_saludo_normal3,npc_Chizu_saludo_normal,Chizu,NORMAL,bot.png,¿Puedo hacer algo por ti?,Can I do anything for you?,,,,,2
+,,,,,,,,,,,
+npc_Stelyra_saludo_normal1,npc_Stelyra_saludo_normal,Stelyra,NORMAL,bot.png,! Que dia tan maravilloso !  ,What a wonderful day!,,,,,2
+npc_Stelyra_saludo_normal2,npc_Stelyra_saludo_normal,Stelyra,NORMAL,bot.png,¿No crees?,Don't you think so?,,,,,2
+npc_Stelyra_saludo_normal3,npc_Stelyra_saludo_normal,Stelyra,NORMAL,bot.png,¿Necesitas ayuda en algo?,Do you need help with anything?,,,,,2
+,,,,,,,,,,,
+npc_Otziri_saludo_normal1,npc_Otziri_saludo_normal,Otziri,NORMAL,bot.png,Ho... Hola.....,Hel... Hello...,,,,,2
+npc_Otziri_saludo_normal2,npc_Otziri_saludo_normal,Otziri,NORMAL,bot.png,¿Qu... Qu.... Que tal? Yo... Yo... muy.. muy bien... Je..,Wh... Wh... How are you? I... I... very.. very good... Heh..,,,,,2
+npc_Otziri_saludo_normal3,npc_Otziri_saludo_normal,Otziri,NORMAL,bot.png,¿Qu... Que pa.... Que pasa?,Wh... What's up?,,,,,2
+,,,,,,,,,,,
+Havany_negacion1,Havany_negacion,Havany,NORMAL,bot.png,Lo siento todavia no tenemos la suficiente confianza para hablar de eso.,Sorry we're not comfortable enough to talk about it yet.,,,,,2
+npc_Stelyra_negacion1,npc_Stelyra_negacion,Stelyra,NORMAL,bot.png,Me tendras que disculpar pero no hablo de esos temas por ahora. ,You'll have to excuse me but I'm not talking about those topics for now.,,,,,2
+npc_Irla_negacion1,npc_Irla_negacion,Irla,NORMAL,bot.png,¿Crees que somos iguales? Cuando estes a mi nivel hablamos de eso.,Do you think we're equal? When you're at my level we'll talk about it.,,,,,2
+npc_Chizu_negacion1,npc_Chizu_negacion,Chizu,NORMAL,bot.png,Tengamos mas confianza y podremos hablar de esos temas.,Let's have more confidence and we can talk about these issues.,,,,,2
+npc_Otziri_negacion1,npc_Otziri_negacion,Otziri,NORMAL,bot.png,Me... Mejor.. Cam... cambiemos de tem... tema..,Be... Better.. Let's... change the tem... the tem..,,,,,2
+,,,,,,,,,,,2
+npc_Chizu_estatua1,npc_Chizu_estatua,Chizu,NORMAL,NORMAL,¿La estatua?,The statue?,,,,,2
+npc_Chizu_estatua2,npc_Chizu_estatua,Chizu,NORMAL,NORMAL,Pues solo se que representa a el antiguo Heroe que salvo a Villa Town de la oscuridad,Well all I know is that it represents the ancient hero who saved Villa Town from darkness.,,,,,2
+npc_Chizu_estatua3,npc_Chizu_estatua,Chizu,NORMAL,NORMAL,En su memoria los pobladores hicieron la estatua para nunca olvidar lo que hizo.,In his memory the townspeople made the statue so they would never forget what he did.,,,,,2
+,,,,,,,,,,,2
+npc_Stelyra_estatua1,npc_Stelyra_estatua,Stelyra,NORMAL,NORMAL,Hmm.. Esa estatua lleva muchas decadas en Villa Town.,Hmm... That statue has been in Villa Town for many decades.,,,,,2
+npc_Stelyra_estatua2,npc_Stelyra_estatua,Stelyra,NORMAL,NORMAL,Fue el heroe que logro derrotar a el demonio que asechaba a los pobladores.,He was the hero who managed to defeat the demon that stalked the townspeople.,,,,,2
+npc_Stelyra_estatua3,npc_Stelyra_estatua,Stelyra,NORMAL,NORMAL,No se si murio en combate contra el demonio o murio despues.,I don't know if he died in battle against the demon or died later.,,,,,2
+,,,,,,,,,,,2
+npc_Irla_estatua1,npc_Irla_estatua,Irla,NORMAL,NORMAL,Ash Osea yo que voy a saber.,Ash. I mean how would I know?,,,,,2
+npc_Irla_estatua2,npc_Irla_estatua,Irla,NORMAL,NORMAL,Solo me contaron que era un hombre muy fuerte y valiente que queria salvar a todos.,They only told me he was a very strong and brave man who wanted to save everyone.,,,,,2
+npc_Irla_estatua3,npc_Irla_estatua,Irla,NORMAL,NORMAL,A un que dicen que el demonio que vencio prometio que regresaria a vengarse.,Although they say the demon he defeated promised he would return for revenge.,,,,,2
+,,,,,,,,,,,2
+Havany_estatua1,Havany_estatua,Havany,NORMAL,NORMAL,!El Heroe de Villa Town! !Tuvo que derrotar a los 5 guardianes del destino!,The Hero of Villa Town! He had to defeat the 5 guardians of destiny!,,,,,2
+Havany_estatua2,Havany_estatua,Havany,NORMAL,NORMAL,!Dicen que el demonio corrompia a cualquier ser al que se le acercara!,They say the demon corrupted any being he approached!,,,,,2
+Havany_estatua3,Havany_estatua,Havany,NORMAL,NORMAL,Pero no pudo contra el heroe. !Y nadie sabe que paso con el!,But he couldn't defeat the hero. And no one knows what happened to him!,,,,,2
+Havany_estatua4,Havany_estatua,Havany,NORMAL,NORMAL,!Perdon es que me gusta mucho la historia e investigue mucho del tema!,Sorry I really like history and I've done a lot of research on the subject!,,,,,2
+,,,,,,,,,,,2
+npc_Otziri_estatua1,npc_Otziri_estatua,Otziri,NORMAL,NORMAL,Ehmm.. pues.. dicen que existia un demonio que controlaba la mente de los pobladores.,Um... well... they say there was a demon that controlled the minds of the villagers.,,,,,2
+npc_Otziri_estatua2,npc_Otziri_estatua,Otziri,NORMAL,NORMAL,Pero hubo un heroe al que no pudo controlar el cual logro vencerlo.,But there was one hero who couldn't control it and who managed to defeat it.,,,,,2
+npc_Otziri_estatua3,npc_Otziri_estatua,Otziri,NORMAL,NORMAL,Dicen que tarde o temprano regresara el demonio. ,They say the demon will return sooner or later.,,,,,2
+npc_Otziri_estatua4,npc_Otziri_estatua,Otziri,NORMAL,NORMAL,Yo he notado que hay mas mounstros de lo habitual. Pero solo son leyendas.,I've noticed there are more monsters than usual. But they're just legends.,,,,,2
+,,,,,,,,,,,2
+npc_Stelyra_presentacion1,npc_Stelyra_presentacion,STELYRA,NORMAL,NORMAL,Me llamo Stelyra mucho gusto.,My name is Stelyra nice to meet you.,,,,,2
+npc_Stelyra_presentacion2,npc_Stelyra_presentacion,STELYRA,NORMAL,NORMAL,Lo que mas amo en esta vida es la naturaleza y los animales.,What I love most in life is nature and animals.,,,,,2
+npc_Stelyra_presentacion3,npc_Stelyra_presentacion,STELYRA,NORMAL,NORMAL,Tengo una tienda de animales en la plaza por si quieres comprar alguno jeje.,I have a pet shop in the plaza if you want to buy one hehe.,,,,,2
+npc_Stelyra_presentacion4,npc_Stelyra_presentacion,STELYRA,NORMAL,NORMAL,Me gusta mucho estar en el campo. ,I really like being in the countryside.,,,,,2
+npc_Stelyra_presentacion5,npc_Stelyra_presentacion,STELYRA,NORMAL,NORMAL,!Mi color favorito es el verde!,My favorite color is green!,,,,,2
+npc_Stelyra_presentacion6,npc_Stelyra_presentacion,STELYRA,NORMAL,NORMAL,Nos podriamos llevar muy bien si te gusta lo mismo jeje,We could get along really well if you like the same things hehe.,,,,,2
+,,,,,,,,,,,2
+npc_Irla_presentacion1,npc_Irla_presentacion,IRLA,NORMAL,NORMAL,Me llamo Irla. Me gusta el dinero.,I like money.,,,,,2
+npc_Irla_presentacion2,npc_Irla_presentacion,IRLA,NORMAL,NORMAL,Solo me interesa el dinero.,I'm only interested in money.,,,,,2
+npc_Irla_presentacion3,npc_Irla_presentacion,IRLA,NORMAL,NORMAL,Mi familia es muy adinerada y solo gente de mi clase puede estar conmigo.,My family is very wealthy and only people of my class can be with me.,,,,,2
+npc_Irla_presentacion4,npc_Irla_presentacion,IRLA,NORMAL,NORMAL,Quien quiera estar conmigo tiene que tener mucho dinero ahorrado.,Anyone who wants to be with me has to have a lot of money saved up.,,,,,2
+npc_Irla_presentacion5,npc_Irla_presentacion,IRLA,NORMAL,NORMAL,Mi color favorito es el azul.,My favorite color is blue.,,,,,2
+npc_Irla_presentacion6,npc_Irla_presentacion,IRLA,NORMAL,NORMAL,A si que solo hablame si cumples con ese requisito.,So only talk to me if you meet that requirement.,,,,,2
+,,,,,,,,,,,2
+Havany_presentacion1,Havany_presentacion,Havany,NORMAL,NORMAL,!Me llamo Havany!,My name is Havany!,,,,,2
+Havany_presentacion2,Havany_presentacion,Havany,NORMAL,NORMAL,A un estoy terminando la universidad. Voy a una que se llama TTT ELITE,I'm still finishing college. I go to a school called TTT ELITE.,,,,,2
+Havany_presentacion3,Havany_presentacion,Havany,NORMAL,NORMAL,Me gusta mucho estudiar y caminar por el campo.,I really like studying and walking in the countryside.,,,,,2
+Havany_presentacion4,Havany_presentacion,Havany,NORMAL,NORMAL,!Me encantan las flores y las verduras!,I love flowers and vegetables!,,,,,2
+Havany_presentacion5,Havany_presentacion,Havany,NORMAL,NORMAL,!Estoy estudiando bonatica! !Para poder cultivar muchas plantas!,I'm studying bona fides! So I can grow lots of plants!,,,,,2
+Havany_presentacion6,Havany_presentacion,Havany,NORMAL,NORMAL,Mi color favorito es el rojo.,My favorite color is red.,,,,,2
+Havany_presentacion7,Havany_presentacion,Havany,NORMAL,NORMAL,Me gusta que seas un granjero asi me puedes enseñar cosas nuevas jeje.,I like that you're a farmer so you can teach me new things hehe.,,,,,2
+,,,,,,,,,,,2
+npc_Chizu_presentacion1,npc_Chizu_presentacion,Chizu,NORMAL,NORMAL,!Me llamo Chizu!,My name is Chizu!,,,,,2
+npc_Chizu_presentacion2,npc_Chizu_presentacion,Chizu,NORMAL,NORMAL,No hay mucho que decir de mi.. Solo me la paso trabajando.,There's not much to say about me... I just spend my time working.,,,,,2
+npc_Chizu_presentacion3,npc_Chizu_presentacion,Chizu,NORMAL,NORMAL,No tengo mucho tiempo. Mi padre me heredo la tienda que esta en la plaza,I don't have much time. My father left me the shop in the plaza.,,,,,2
+npc_Chizu_presentacion4,npc_Chizu_presentacion,Chizu,NORMAL,NORMAL,No me gusta estar en mi casa a si que prefiero salir.,I don't like staying at home so I prefer to go out.,,,,,2
+npc_Chizu_presentacion5,npc_Chizu_presentacion,Chizu,NORMAL,NORMAL,!Me encanta el mar y los pescados!,I love the sea and fish!,,,,,2
+npc_Chizu_presentacion6,npc_Chizu_presentacion,Chizu,NORMAL,NORMAL,!!Si te gusta el mar es una buena señal para mi!!❤️,If you like the sea it's a good sign for me!! ❤️,,,,,2
+,,,,,,,,,,,2
+npc_Otziri_presentacion1,npc_Otziri_presentacion,OTZIRI,NORMAL,NORMAL,Ehmm... Yo... mmHmm... No.. Nose... ,Um... I... mmhmm... No... I don't know...,,,,,2
+npc_Otziri_presentacion2,npc_Otziri_presentacion,OTZIRI,NORMAL,NORMAL,Me.. Me llamo Otziri...,My... My name is Otziri...,,,,,2
+npc_Otziri_presentacion3,npc_Otziri_presentacion,OTZIRI,NORMAL,NORMAL,Soy.. Muy introvertida....,I'm... Very introverted...,,,,,2
+npc_Otziri_presentacion4,npc_Otziri_presentacion,OTZIRI,NORMAL,NORMAL,No me gusta la gente....,I don't like people...,,,,,2
+npc_Otziri_presentacion5,npc_Otziri_presentacion,OTZIRI,NORMAL,NORMAL,!Me encanta el terror y los mounstros!,I love horror and monsters!,,,,,2
+npc_Otziri_presentacion6,npc_Otziri_presentacion,OTZIRI,NORMAL,NORMAL,!Espero algun dia ser una guerrera!,I hope to be a warrior someday!,,,,,2
+npc_Otziri_presentacion7,npc_Otziri_presentacion,OTZIRI,NORMAL,NORMAL,!Fuerte y valiente como el Heroe de Villa Town!,Strong and brave like the Hero of Villa Town!,,,,,2
+npc_Otziri_presentacion8,npc_Otziri_presentacion,OTZIRI,NORMAL,NORMAL,Si te gusta ir a dungeons tal vez pueda acompañarte alguna vez.,If you like going to dungeons maybe I can join you sometime.,,,,,2
+,,,NORMAL,NORMAL,,,,,,,2
+npc_Irla_hombres1,npc_Irla_hombres,IRLA,NORMAL,NORMAL,Yo que se... Seguro estan por ahi.. No me fijo en eso.,I don't know... I'm sure they're around there... I don't pay attention to that.,,,,,2
+npc_Irla_hombres2,npc_Irla_hombres,IRLA,NORMAL,NORMAL,pero... pero.. pero... pero... pero... pero... pero... pero... pero... pero... ,but... but... but... but... but... but... but... but... but... but...,,,,,2
+npc_Irla_hombres3,npc_Irla_hombres,IRLA,NORMAL,NORMAL,Me gusta que Villa Town sea asi. Asi me vuelvo mas exclusiva ja.,I like Villa Town like this. It makes me more exclusive haha.,,,,,2
+,,,NORMAL,NORMAL,,,,,,,2
+npc_Stelyra_hombres1,npc_Stelyra_hombres,STELYRA,NORMAL,NORMAL,Hmmm... Hace dias vi a uno por el bosque pero no estoy segura,Hmmm... I saw one in the woods a few days ago but I'm not sure.,,,,,2
+npc_Stelyra_hombres2,npc_Stelyra_hombres,STELYRA,NORMAL,NORMAL,pero... pero.. pero... pero... pero... pero... pero... pero... pero... pero... ,but... but... but... but... but... but... but... but... but... but...,,,,,2
+npc_Stelyra_hombres3,npc_Stelyra_hombres,STELYRA,NORMAL,NORMAL,La verdad nunca me lo habia preguntado. Supongo que eres el primero.,I've never really wondered about that before. I guess you're the first.,,,,,2
+,,,NORMAL,NORMAL,,,,,,,2
+npc_Chizu_hombres1,npc_Chizu_hombres,CHIZU,NORMAL,NORMAL,Como es una zona lejos de la ciudad tal vez por eso no vienen.,Since it's an area far from the city maybe that's why they don't come.,,,,,2
+npc_Chizu_hombres2,npc_Chizu_hombres,CHIZU,NORMAL,NORMAL,A mi si me gustaria que hubieran mas... Asi tengo mas clientes jeje,I would like there to be more... That way I'll get more clients hehe.,,,,,2
+npc_Chizu_hombres3,npc_Chizu_hombres,CHIZU,NORMAL,NORMAL,pero... pero.. pero... pero... pero... pero... pero... pero... pero... pero... ,but... but... but... but... but... but... but... but... but... but...,,,,,2
+npc_Chizu_hombres4,npc_Chizu_hombres,CHIZU,NORMAL,NORMAL,Pero contigo es mas que suficiente.,But with you it's more than enough.,,,,,2
+,,,NORMAL,NORMAL,,,,,,,2
+npc_Otziri_hombres1,npc_Otziri_hombres,OTZIRI,NORMAL,NORMAL,hmm... tal.. tal vez... por que no hay trabajos cerca... ,Hmm... maybe... because there aren't any jobs nearby...,,,,,2
+npc_Otziri_hombres2,npc_Otziri_hombres,OTZIRI,NORMAL,NORMAL,pero... pero.. pero... pero... pero... pero... pero... pero... pero... pero... ,but... but... but... but... but... but... but... but... but... but...,,,,,2
+npc_Otziri_hombres3,npc_Otziri_hombres,OTZIRI,NORMAL,NORMAL,pero creo que hace poco vi gente por aqui.. No recuerdo bien.,but I think I saw people around here recently... I don't remember exactly.,,,,,2
+,,,NORMAL,NORMAL,,,,,,,2
+Havany_hombres1,Havany_hombres,HAVANY,NORMAL,NORMAL,Villa Town es pequeño no hay tantas oportunidades para crecer.,Villa Town is small there aren't that many opportunities to grow.,,,,,2
+Havany_hombres2,Havany_hombres,HAVANY,NORMAL,NORMAL,La gente se fue a otras ciudades para poder mantenerse.,People left for other cities to support themselves.,,,,,2
+Havany_hombres3,Havany_hombres,HAVANY,NORMAL,NORMAL,A un que....,Although...,,,,,2
+Havany_hombres4,Havany_hombres,HAVANY,NORMAL,NORMAL,Dicen que el demonio lanzo una maldicion...,They say the devil cast a curse...,,,,,2
+Havany_hombres5,Havany_hombres,HAVANY,NORMAL,NORMAL,pero... pero.. pero... pero... pero... pero... pero... pero... pero... pero... ,but... but... but... but... but... but... but... but... but... but...,,,,,2
+Havany_hombres6,Havany_hombres,HAVANY,NORMAL,NORMAL,Solo son leyendas.,They're just legends.,,,,,2
+,,,,,,,,,,,2
+npc_Irla_no_regalo1,npc_Irla_no_regalo,IRLA IMAGEN,NORMAL,NORMAL,Esto no me gusta. Solo dame dinero ¿Tan dificil es de entender?,I don't like this. Just give me money. Is it so hard to understand?,,,,,2
+npc_Irla_no_dinero1,npc_Irla_no_dinero,IRLA IMAGEN,NORMAL,NORMAL,Lo aprecio pero esto no es suficiente para mis cosas. Necesito mas.,I appreciate it but this isn't enough for my things. I need more.,,,,,2
+Havany_no_regalo1,Havany_no_regalo,HAVANY IMAGEN,NORMAL,NORMAL,Gracias pero esto no me gusta. Me gustaria mejor una planta.,Thanks but I don't like this. I'd rather have a plant.,,,,,2
+npc_Chizu_no_regalo1,npc_Chizu_no_regalo,CHIZU IMAGEN,NORMAL,NORMAL,Aprecio el regalo pero no es lo que necesito. Preferiria un pescadito.,I appreciate the gift but it's not what I need. I'd prefer a fish.,,,,,2
+npc_Stelyra_no_regalo1,npc_Stelyra_no_regalo,STELYRA IMAGEN,NORMAL,NORMAL,Muchas gracias pero solo me interesan los animales.,Thank you very much but I'm only interested in animals.,,,,,2
+npc_Otziri_no_regalo1,npc_Otziri_no_regalo,OTZIRI IMAGEN,NORMAL,NORMAL,Hmm.. Me.. Me gustaria mejor otra cosa. Tal vez un arco.,Hmm... I... I'd rather like something else. Maybe a bow.,,,,,2
+,,,,,,,,,,,2
+npc_Irla_regalo1,npc_Irla_regalo,IRLA IMAGEN,NORMAL,NORMAL,!Vaya gracias estos es justo lo que necesito! Sigue asi y seras recompensado❤️,Wow thank you this is just what I need! Keep it up and you'll be rewarded. ❤️,,,,,2
+Havany_regalo1,Havany_regalo,HAVANY IMAGEN,NORMAL,NORMAL,!COOL! !Me encanta! gracias ❤️ lo aprecio.,COOL! I love it! Thank you ❤️ I appreciate it.,,,,,2
+npc_Chizu_regalo1,npc_Chizu_regalo,CHIZU IMAGEN,NORMAL,NORMAL,!Que encantador eres! ❤️ Gracias lindo ❤️,You're so sweet! ❤️ Thank you sweetheart ❤️,,,,,2
+npc_Stelyra_regalo1,npc_Stelyra_regalo,STELYRA IMAGEN,NORMAL,NORMAL,!Muchas gracias! Lo cuidare bien. Le pondre tu nombre ❤️,Thank you so much! I'll take good care of it. I'll name it after you. ❤️,,,,,2
+npc_Otziri_regalo1,npc_Otziri_regalo,OTZIRI IMAGEN,NORMAL,NORMAL,!Gra.. Gracias..! Eres la primer persona que se interesa en mi. ❤️,Thank you! You're the first person to show interest in me. ❤️,,,,,2
+,,,,,,,,,,,
+npc_Irla_darA1,npc_Irla_darA,IRLA,NORMAL,NORMAL,Me gustaria tener mas de $1000 ❤️❤️,I would like to have more than $1000 ❤️,,,,,2
+npc_Irla_darB1,npc_Irla_darB,IRLA,NORMAL,NORMAL,Me gustaria tener mas de $10000 ❤️❤️❤️,I would like to have more than $10000 ❤️,,,,,2
+npc_Irla_darC1,npc_Irla_darC,IRLA,NORMAL,NORMAL,Me gustaria tener mas de $100000 ❤️❤️❤️❤️,I would like to have more than $100000 ❤️,,,,,2
+npc_Irla_darD1,npc_Irla_darD,IRLA,NORMAL,NORMAL,Me gustaria tener mas de $1000000 ❤️❤️❤️❤️❤️,I would like to have more than $1000000 ❤️,,,,,2
+,,,NORMAL,NORMAL,,,,,,,2
+Havany_darA1,Havany_darA,HAVANY,NORMAL,NORMAL,Me encantaria tener LETTUCE ❤️❤️,I would love to have LETTUCE,,,,,2
+Havany_darB2,Havany_darB,HAVANY,NORMAL,NORMAL,Me encantaria tener ONION ❤️❤️❤️,I would love to have ONION,,,,,2
+Havany_darC3,Havany_darC,HAVANY,NORMAL,NORMAL,Me encantaria tener CABAGE ❤️❤️❤️❤️,I would love to have CABAGE,,,,,2
+Havany_darD4,Havany_darD,HAVANY,NORMAL,NORMAL,Me encantaria tener BROCCOLI ❤️❤️❤️❤️❤️,I would love to have BROCCOLI,,,,,2
+,,,NORMAL,NORMAL,,,,,,,2
+npc_Chizu_darA1,npc_Chizu_darA,CHIZU,NORMAL,NORMAL,Amo los GRAY TROUT ❤️❤️,I love Gray Trout ❤️❤️,,,,,2
+npc_Chizu_darB1,npc_Chizu_darB,CHIZU,NORMAL,NORMAL,Amo los MOON CATFISH ❤️❤️❤️,I love Moon Catfish ❤️❤️❤️,,,,,2
+npc_Chizu_darC1,npc_Chizu_darC,CHIZU,NORMAL,NORMAL,???,???,,,,,2
+npc_Chizu_darD1,npc_Chizu_darD,CHIZU,NORMAL,NORMAL,???,???,,,,,2
+,,,NORMAL,NORMAL,,,,,,,2
+npc_Stelyra_darA1,npc_Stelyra_darA,STELYRA,NORMAL,NORMAL,!Me fascinan los OLD MALE RABBIT! ❤️❤️,I love OLD MALE RABBITS! ❤️❤️,,,,,2
+npc_Stelyra_darB1,npc_Stelyra_darB,STELYRA,NORMAL,NORMAL,!Me fascinan los OLD BULL! ❤️❤️❤️,I love OLD BULLS! ❤️❤️❤️,,,,,2
+npc_Stelyra_darC1,npc_Stelyra_darC,STELYRA,NORMAL,NORMAL,!Me fascinan los OLD MALE SNAKE! ❤️❤️❤️❤️,I love OLD MALE SNAKES! ❤️❤️❤️❤️,,,,,2
+npc_Stelyra_darD1,npc_Stelyra_darD,STELYRA,NORMAL,NORMAL,!Me fascinan los MALE AXOLOTE! ❤️❤️❤️❤️❤️,I love MALE AXOLOTES! ❤️❤️❤️❤️❤️,,,,,2
+,,,NORMAL,NORMAL,,,,,,,2
+npc_Otziri_darA1,npc_Otziri_darA,OTZIRI,NORMAL,NORMAL,Me.. me gustaria tener un.. STONE BOW  ❤️❤️,I... I would like to have a... STONE BOW ❤️❤️,,,,,2
+npc_Otziri_darB1,npc_Otziri_darB,OTZIRI,NORMAL,NORMAL,??,??,,,,,2
+npc_Otziri_darC1,npc_Otziri_darC,OTZIRI,NORMAL,NORMAL,??,??,,,,,2
+npc_Otziri_darD1,npc_Otziri_darD,OTZIRI,NORMAL,NORMAL,??,??,,,,,2

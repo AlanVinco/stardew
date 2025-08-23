@@ -6,7 +6,7 @@ extends Node2D
 
 @export var object_state = ""
 
-@export var durability = 10
+@export var durability = 160
 
 @onready var tree_normal: Sprite2D = $TreeNormal
 
@@ -39,10 +39,12 @@ func spawn_item(data, position):
 	#print("creas")
 	
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if Stats.item_selected == "AXE" and object_state == "":
+	if Stats.item_name_selected.contains("AXE") and object_state == "" and !Global.player_node.is_dead:
 		if event.is_action("mouse_action"):
 			if durability > 0:
-				durability -= 1
+				Global.use_item("AXE", "")
+				durability -= Global.check_durability()
+				#print(durability)
 				audio.stream = load("res://sonidos/sounds/hit_wood.ogg")
 				audio.pitch_scale = randf_range(1.0, 2.0)
 				audio.play() 
@@ -53,7 +55,7 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 			else:
 				$Area2D/CollisionShape2D.disabled = true
 				Stats.expend_energy(2)
-				spawn_item(Global.spawnable_items[1], position)
+				spawn_items()
 				object_state = "destroy"
 				audio.stream = load("res://sonidos/sounds/wood_destroy.ogg")
 				audio.play()
@@ -76,3 +78,6 @@ func check_is_cortado():
 			object_state = "destroy"
 			
 	
+func spawn_items():
+	for i in 10:
+		spawn_item(Global.spawnable_items[1], position)

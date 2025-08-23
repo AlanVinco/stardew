@@ -32,7 +32,7 @@ var fishes_list = {"output": {
 			"name": "GOLD FISH",
 			"effect": "",
 			"quantity": 1,
-			"texture": preload("res://Assets/Fishing/item_fish/item_goldfish.png"),
+			"texture": preload("res://Assets/Fishing/fish_1portrat.png"),
 			"scene_path": "res://Scenes/Inventory_Item.tscn",
 		},}
 
@@ -48,7 +48,7 @@ func check_fish_type():
 			return randi_range(1, 3)
 		elif Stats.item_name_selected == "STONE FISHING ROD":
 			##solo pescados de madera
-			return randi_range(4, 6)
+			return randi_range(1, 6)
 
 func load_fish():
 	var number_fish = check_fish_type()
@@ -64,7 +64,7 @@ func load_fish():
 			"name": "MUD FISH",
 			"effect": "",
 			"quantity": 1,
-			"texture": preload("res://Assets/Fishing/item_fish/item_mudfish.png"),
+			"texture": preload("res://Assets/Fishing/item_fish/fish_2portrat-Sheet.png"),
 			"scene_path": "res://Scenes/Inventory_Item.tscn",
 		},}
 		3:
@@ -75,7 +75,7 @@ func load_fish():
 			"name": "GRAY TROUT",
 			"effect": "",
 			"quantity": 1,
-			"texture": preload("res://Assets/Fishing/item_fish/item_gray_trout.png"),
+			"texture": preload("res://Assets/Fishing/item_fish/fish_3portrat-Sheet.png"),
 			"scene_path": "res://Scenes/Inventory_Item.tscn",
 		},}
 		4:	
@@ -87,7 +87,7 @@ func load_fish():
 			"name": "LEMON LAB",
 			"effect": "",
 			"quantity": 1,
-			"texture": preload("res://Assets/Fishing/item_fish/item_lemon_yellow_lab.png"),
+			"texture": preload("res://Assets/Fishing/item_fish/fish_4portrat-Sheet.png"),
 			"scene_path": "res://Scenes/Inventory_Item.tscn",
 		},}
 		5:
@@ -99,7 +99,7 @@ func load_fish():
 			"name": "PLRECOSTOMUS",
 			"effect": "",
 			"quantity": 1,
-			"texture": preload("res://Assets/Fishing/item_fish/item_plecostomus.png"),
+			"texture": preload("res://Assets/Fishing/item_fish/fish_5portrat-Sheet.png"),
 			"scene_path": "res://Scenes/Inventory_Item.tscn",
 		},}
 		6:
@@ -111,7 +111,7 @@ func load_fish():
 			"name": "MOON CATFISH",
 			"effect": "",
 			"quantity": 1,
-			"texture": preload("res://Assets/Fishing/item_fish/item_moon_catfish.png"),
+			"texture": preload("res://Assets/Fishing/item_fish/fish_6portrat-Sheet.png"),
 			"scene_path": "res://Scenes/Inventory_Item.tscn",
 		},}
 	

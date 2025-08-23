@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=4 uid="uid://dij855wn5crvg"]
+[gd_scene load_steps=59 format=4 uid="uid://dij855wn5crvg"]
 
 [ext_resource type="Script" uid="uid://db6k7xwifwccb" path="res://Scenes/maps/city.gd" id="1_4xr7m"]
 [ext_resource type="Texture2D" uid="uid://bg8vfbf8y7t3m" path="res://Assets/tiles/Grass.png" id="2_b42o1"]
@@ -23,6 +23,9 @@
 [ext_resource type="Script" uid="uid://d0x1e8bpld5w4" path="res://Scripts/all_trees.gd" id="22_3302q"]
 [ext_resource type="Script" uid="uid://dj38esujcp6jr" path="res://Scenes/map/open_close_market_animak.gd" id="23_4xr7m"]
 [ext_resource type="PackedScene" uid="uid://xvfuisvpang" path="res://Scenes/objects/Arbol1.tscn" id="23_fp0ie"]
+[ext_resource type="Texture2D" uid="uid://bvsqny76c5upp" path="res://Assets/shop/expendedora.png" id="24_b42o1"]
+[ext_resource type="Script" uid="uid://ymcmmphkr8vc" path="res://Scenes/shop/expendedora_code.gd" id="25_framb"]
+[ext_resource type="Theme" uid="uid://xrt7f1h41bk1" path="res://Scenes/UI/button_talk.tres" id="26_q06vo"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_vy5pj"]
 vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
@@ -4185,6 +4188,9 @@ scale_max = 1.2
 color_ramp = SubResource("GradientTexture1D_m3ggp")
 anim_offset_max = 1.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b42o1"]
+size = Vector2(69, 79)
+
 [node name="Plaza" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_4xr7m")
@@ -4492,6 +4498,37 @@ CiudadViene = "plaza_position"
 
 [node name="Open_close" type="Node" parent="."]
 script = ExtResource("23_4xr7m")
+
+[node name="Expendedora" type="Sprite2D" parent="."]
+position = Vector2(740, 123)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("24_b42o1")
+
+[node name="ExpendedoraCode" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("25_framb")
+
+[node name="Area2D" type="Area2D" parent="ExpendedoraCode"]
+position = Vector2(736, 127)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExpendedoraCode/Area2D"]
+position = Vector2(1.5, -5.5)
+shape = SubResource("RectangleShape2D_b42o1")
+
+[node name="btn_water" type="Button" parent="ExpendedoraCode/Area2D"]
+visible = false
+offset_left = -34.0
+offset_top = -39.0
+offset_right = 35.0
+offset_bottom = -21.0
+theme = ExtResource("26_q06vo")
+text = "buy_water"
+
+[connection signal="body_entered" from="ExpendedoraCode/Area2D" to="ExpendedoraCode" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="ExpendedoraCode/Area2D" to="ExpendedoraCode" method="_on_area_2d_body_exited"]
+[connection signal="pressed" from="ExpendedoraCode/Area2D/btn_water" to="ExpendedoraCode" method="_on_btn_water_pressed"]
 
 [editable path="Door"]
 [editable path="Door2"]

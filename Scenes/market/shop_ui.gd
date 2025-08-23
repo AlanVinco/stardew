@@ -144,7 +144,16 @@ func _on_btn_exit_pressed() -> void:
 	shop_canvas_layer.visible = false
 
 func _on_btn_talk_pressed() -> void:
-	start_dialog()
+	## talk
+	var puntos_reputacion = GlobalStats.girl_points["npc_Chizu"].points
+	
+	
+	if puntos_reputacion <= 120:
+		VisualManager.visual_text_girl_data.girlName = "npc_Chizu"
+		VisualManager.visual_text_girl_data.map = get_parent().scene_file_path
+		VisualManager.visual_text_girl_data.sceneName = str("npc_Chizu")+"_saludo_normal"
+		VisualManager.visual_text_girl_data.sceneCodeTxt = str("npc_Chizu")+"_saludo_normal"
+		GlobalStats.change_scene_async("res://Scenes/visual/visualTex.tscn")
 
 func next_dialogue():
 	Global.is_gift = false

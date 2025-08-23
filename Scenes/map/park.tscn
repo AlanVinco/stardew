@@ -1,4 +1,4 @@
-[gd_scene load_steps=71 format=4 uid="uid://j72gt0qi0kpo"]
+[gd_scene load_steps=75 format=4 uid="uid://j72gt0qi0kpo"]
 
 [ext_resource type="Script" uid="uid://db6k7xwifwccb" path="res://Scenes/maps/city.gd" id="1_de3hb"]
 [ext_resource type="Texture2D" uid="uid://bg8vfbf8y7t3m" path="res://Assets/tiles/Grass.png" id="2_3in4r"]
@@ -17,7 +17,6 @@
 [ext_resource type="Texture2D" uid="uid://cwbr255dy6370" path="res://Assets/fx/HOJA VIENTO-Sheet.png" id="13_pg5sq"]
 [ext_resource type="Texture2D" uid="uid://lev3br6t6g3k" path="res://Assets/tiles/alltiles/tumbas.png" id="13_ydqqk"]
 [ext_resource type="Texture2D" uid="uid://c2aqyo1ssbe82" path="res://Assets/tiles/alltiles/volcan.png" id="14_6r8vp"]
-[ext_resource type="AudioStream" uid="uid://ch3bc185umgfh" path="res://sonidos/music/RANCH_THEME.ogg" id="14_ydqqk"]
 [ext_resource type="PackedScene" uid="uid://b88ffk5acsfo6" path="res://Scenes/Player.tscn" id="15_6r8vp"]
 [ext_resource type="Texture2D" uid="uid://cdqr8qqqka3ra" path="res://Assets/tiles/alltiles/alquimist.png" id="16_d3p6u"]
 [ext_resource type="Script" uid="uid://d0x1e8bpld5w4" path="res://Scripts/all_trees.gd" id="16_lubuo"]
@@ -29,6 +28,10 @@
 [ext_resource type="Texture2D" uid="uid://ccgj6bd3l7fhi" path="res://Assets/tiles/alltiles/LIBARY ASSET.png" id="20_2ylc7"]
 [ext_resource type="Texture2D" uid="uid://bd4y40j6t27jk" path="res://Assets/tiles/alltiles/otras tumbas.png" id="21_k0jnf"]
 [ext_resource type="Texture2D" uid="uid://b5fg0mhtp2r6i" path="res://Assets/tiles/alltiles/Tiles cueva.png" id="22_82e2l"]
+[ext_resource type="AudioStream" uid="uid://das0atey2o1n" path="res://audio/sound/stardew/mystery_box.ogg" id="24_6r8vp"]
+[ext_resource type="Texture2D" uid="uid://gesn37xjy004" path="res://Assets/build/mystery_box.png" id="30_pg5sq"]
+[ext_resource type="Script" uid="uid://dtqoq70k3s2cm" path="res://Scenes/shop/mystery_box_2.gd" id="31_6r8vp"]
+[ext_resource type="Theme" uid="uid://xrt7f1h41bk1" path="res://Scenes/UI/button_talk.tres" id="32_lubuo"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_vy5pj"]
 vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
@@ -7717,6 +7720,9 @@ scale_max = 1.2
 color_ramp = SubResource("GradientTexture1D_kx2ca")
 anim_offset_max = 1.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pg5sq"]
+size = Vector2(43, 39)
+
 [node name="Park" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_de3hb")
@@ -7910,8 +7916,7 @@ shadow_filter = 2
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 process_mode = 3
-stream = ExtResource("14_ydqqk")
-parameters/looping = true
+stream = ExtResource("24_6r8vp")
 
 [node name="Player" parent="." instance=ExtResource("15_6r8vp")]
 position = Vector2(1092, 24)
@@ -8009,6 +8014,35 @@ position = Vector2(622, 246)
 amount = 100
 texture = ExtResource("13_pg5sq")
 process_material = SubResource("ParticleProcessMaterial_w4pk7")
+
+[node name="MysteryBox" type="Sprite2D" parent="."]
+position = Vector2(585, 328)
+texture = ExtResource("30_pg5sq")
+
+[node name="MysteryBox2" type="Area2D" parent="MysteryBox"]
+y_sort_enabled = true
+position = Vector2(-3, -5)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("31_6r8vp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MysteryBox/MysteryBox2"]
+position = Vector2(4.5, 0.5)
+shape = SubResource("RectangleShape2D_pg5sq")
+
+[node name="btn_mystery" type="Button" parent="."]
+visible = false
+z_index = 1
+offset_left = 574.0
+offset_top = 288.0
+offset_right = 597.0
+offset_bottom = 306.0
+theme = ExtResource("32_lubuo")
+text = "?"
+
+[connection signal="body_entered" from="MysteryBox/MysteryBox2" to="MysteryBox/MysteryBox2" method="_on_body_entered"]
+[connection signal="body_exited" from="MysteryBox/MysteryBox2" to="MysteryBox/MysteryBox2" method="_on_body_exited"]
+[connection signal="pressed" from="btn_mystery" to="MysteryBox/MysteryBox2" method="_on_btn_mystery_pressed"]
 
 [editable path="Door"]
 [editable path="Door2"]

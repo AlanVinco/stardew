@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cgaliicna2mav"
+path="res://.godot/imported/OTZIRI_THEME.ogg-7f080de35e4200af9b1ce5aa0e0e609b.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/StardewSongs/remix song/OTZIRI_THEME.ogg"
+dest_files=["res://.godot/imported/OTZIRI_THEME.ogg-7f080de35e4200af9b1ce5aa0e0e609b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -4,7 +4,7 @@ extends Node2D
 
 @export var object_state = ""
 
-@export var durability = 10
+@export var durability = 45
 
 #func _ready() -> void:
 	#
@@ -33,11 +33,11 @@ extends Node2D
 
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if !Global.player_node.is_dead:
-		if (Stats.item_selected == "AXE" or Stats.item_selected == "") and object_state == "" and !Global.player_node.is_dead:
+		if (Stats.item_name_selected.contains("AXE") or Stats.item_name_selected == "") and object_state == "" and !Global.player_node.is_dead:
 			if event.is_action("mouse_action"):
 				if durability > 0:
 					Global.use_item("AXE", "")
-					durability -= 1
+					durability -= Global.check_durability()
 					audio.stream = load("res://sonidos/sounds/hit_wood.ogg")
 					audio.pitch_scale = randf_range(1.0, 2.0)
 					audio.play() 

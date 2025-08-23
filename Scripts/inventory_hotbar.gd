@@ -1,7 +1,7 @@
 extends Control
 
 @onready var hotbar_container = $HBoxContainer
-
+var node_name = "HOTBAR"
 #Drag and drop
 var dragged_slot = null
 
@@ -12,9 +12,12 @@ func _ready():
 	update_hotbar_ui()
 
 func update_hotbar_ui():
+	#print("update_hotbar_ui")
 	clear_hotbar_container()
 	for i in range(Global.hotbar_size):
 		var slot = Global.inventory_slot_scene.instantiate()
+		#le da el index, como es el mismo index que el inventory normal los enlaza como si fueran el mismo.
+		##le puse 50 para que sean diferentes, pero cuando uses asignar el index tiene que indexarse 
 		slot.set_slot_index(i)
 		
 		

@@ -4,7 +4,7 @@ extends Node2D
 
 @export var rock_state = ""
 
-@export var durability = 10
+@export var durability = 90
 
 #func _ready() -> void:
 	#
@@ -22,10 +22,11 @@ func spawn_item(data, position):
 
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if !Global.player_node.is_dead:
-		if Stats.item_selected == "PICKAXE" and rock_state == "":
+		if Stats.item_name_selected.contains("PICKAXE") and rock_state == "" and !Global.player_node.is_dead:
 			if event.is_action("mouse_action"):
 				if durability > 0:
-					durability -= 1
+					Global.use_item("PICKAXE", "")
+					durability -= Global.check_durability()
 					audio.stream = load("res://sonidos/sounds/hit_rock1.ogg")
 					audio.pitch_scale = randf_range(1.0, 2.0)
 					audio.play() 
@@ -37,9 +38,13 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 					$Area2D/CollisionShape2D.disabled = true
 					Stats.expend_energy(1)
 					$TextureRect.visible = false
-					spawn_item(Global.spawnable_items[0], position)
+					spawn_items()
 					rock_state = "destroy"
 					audio.stream = load("res://sonidos/sounds/rock_destroy.ogg")
 					audio.play()
 					await get_tree().create_timer(3.0).timeout
 					queue_free()
+
+func spawn_items():
+	for i in 5:
+		spawn_item(Global.spawnable_items[0], position)

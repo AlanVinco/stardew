@@ -52,7 +52,7 @@ func _ready() -> void:
 
 ##--------------------------------------------NEW STATS
 @export var MAX_LIFE = 100
-@export var MAX_ENERGY = 100
+@export var MAX_ENERGY = 1000
 
 @export var item_selected: = "":
 	set(value):
@@ -139,10 +139,16 @@ func expend_mana(value):
 		emit_signal("playerNoMana")
 
 func check_armor_stats():
+	print(GlobalStats.armor )
 	if GlobalStats.armor == "PLANT ARMOR":
-		
 		MAX_ENERGY = 150
 		MAX_LIFE = 150
+		if Global.player_node:
+			Global.player_node.update_stats()
+	elif GlobalStats.armor == "STONE ARMOR":
+		
+		MAX_ENERGY = 200
+		MAX_LIFE = 200
 		if Global.player_node:
 			Global.player_node.update_stats()
 		

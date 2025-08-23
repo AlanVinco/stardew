@@ -81,6 +81,13 @@ animations = [{
 
 [node name="Girl1" instance=ExtResource("1_yph2k")]
 npc_name = "Havany"
+regalo_por_fase = {
+0: ["CARROT"],
+1: ["LETTUCE"],
+2: ["ONION"],
+3: ["CABAGE"],
+4: ["BROCCOLI"]
+}
 
 [node name="Anim" type="AnimatedSprite2D" parent="." index="7"]
 sprite_frames = SubResource("SpriteFrames_ucjqu")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://l603poj1uc5j"
+path="res://.godot/imported/NEW DAY THEME.ogg-b26ab620d7cfd841e66e113c6ddaa742.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/sound/stardew/NEW DAY THEME.ogg"
+dest_files=["res://.godot/imported/NEW DAY THEME.ogg-b26ab620d7cfd841e66e113c6ddaa742.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

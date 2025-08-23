@@ -81,6 +81,13 @@ animations = [{
 
 [node name="Girl2" instance=ExtResource("1_hykog")]
 npc_name = "npc_Irla"
+regalo_por_fase = {
+0: ["100"],
+1: ["1000"],
+2: ["10000"],
+3: ["100000"],
+4: ["200000"]
+}
 
 [node name="Anim" type="AnimatedSprite2D" parent="." index="8"]
 sprite_frames = SubResource("SpriteFrames_sacbl")

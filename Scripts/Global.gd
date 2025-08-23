@@ -67,6 +67,11 @@ var spawnable_items = [
 	{"type": "CARROT", "name": "CARROT", "effect": "", "quantity": 1, "texture": preload("res://Assets/items/plants/carrot_item.png"),"scene_path": "res://Scenes/Inventory_Item.tscn",},
 	
 	{"type": "PLANT ARMOR", "name": "PLANT ARMOR", "effect": "ARMOR LVL 1", "quantity": 1, "texture": preload("res://Assets/crafting/craft_portada/item_armor_1.png"),"scene_path": "res://Scenes/Inventory_Item.tscn",},
+	{"type": "STONE ARMOR", "name": "STONE ARMOR", "effect": "ARMOR LVL 2", "quantity": 1, "texture": preload("res://Assets/crafting/craft_portada/item_armor_2.png"),"scene_path": "res://Scenes/Inventory_Item.tscn",},
+	{"type": "WATER BOTTLE", "name": "WATER BOTTLE", "effect": "ENERGY", "quantity": 1, "texture": preload("res://Assets/items/water_bottle_item.png"),"scene_path": "res://Scenes/Inventory_Item.tscn",},
+
+#55
+
 ]
 var is_gift = false
 var going_to_sell = false
@@ -96,31 +101,47 @@ func set_camera_reference(camera):
 	camera_node = camera
 # Adds an item to the inventory, returns true if successful
 #cuando agarras un item del suelo
-func add_item(item, to_hotbar = false):
-	item = item.duplicate(true)  # ← hacer siempre una copia editable
-
-	#print("ESTE ES EL ITEM ", type_string(typeof(item.quantity)))
-	var added_to_hotbar = false
+func add_item(item, to_hotbar := false) -> bool:
+	item = item.duplicate(true)  # siempre copia
+	#print(item, " item a colocarr")
+	var added_to_hotbar := false
 	if to_hotbar:
 		added_to_hotbar = add_hotbar_item(item)
-		inventory_updated.emit()
-	if not added_to_hotbar:	
-		#ACA SE AGREGA EL ITEM DESDE EL SUELO
-		for i in range(inventory.size()):
-			# Check if the item exists in the inventory and matches both type and effect
-			if inventory[i] != null and inventory[i]["type"] == item["type"] and inventory[i]["effect"] == item["effect"] and inventory[i].get("stackeable", true):
-				inventory[i]["quantity"] += item["quantity"]
-				inventory_updated.emit()
-				#print("Item added", inventory)
-				return true
-			elif inventory[i] == null:
-				inventory[i] = item
-				inventory_updated.emit()
-				##ACA YA SE AGREGO EL ITEM DESDE EL PISO
-				#print(inventory)
-				#print("Item added", inventory)
-				return true
-		return false
+		if added_to_hotbar:
+			hotbar_updated.emit()
+			return true
+
+	# ---- PASADA 1: intentar APILAR ----
+	for i in range(inventory.size()):
+		var existing = inventory[i]
+		if existing == null:
+			continue
+		if not existing.get("stackeable", true):
+			continue
+		if not item.get("stackeable", true):
+			continue
+
+		# Normaliza strings para evitar "Wood" vs "WOOD " etc.
+		var type_ok = str(existing.get("type","")).strip_edges().to_lower() \
+			== str(item.get("type","")).strip_edges().to_lower()
+		var name_ok = str(existing.get("name","")).strip_edges().to_lower() \
+			== str(item.get("name","")).strip_edges().to_lower()
+
+		if type_ok and name_ok:
+			existing["quantity"] = int(existing.get("quantity", 0)) + int(item.get("quantity", 1))
+			# Actualiza SOLO este slot (evita lag)
+			item_updated.emit(i)
+			return true
+
+	# ---- PASADA 2: si no se pudo apilar, coloca en primer vacío ----
+	for i in range(inventory.size()):
+		if inventory[i] == null:
+			inventory[i] = item
+			item_updated.emit(i)  # actualiza solo ese índice
+			return true
+
+	return false
+
 
 # Removes an item from the inventory based on type and effect
 func remove_item(item_type, item_effect, quantity = 1):
@@ -149,6 +170,7 @@ func drop_item(item_data, drop_position):
 		drop_position = adjust_drop_position(drop_position)
 		item_instance.global_position = drop_position
 		get_tree().current_scene.add_child(item_instance)
+		#print(item_instance)
 	else:
 		valid_item = false
 
@@ -165,7 +187,8 @@ func adjust_drop_position(position):
 
 # Try adding to hotbar
 func add_hotbar_item(item):
-	if is_item_assigned_to_hotbar(item):
+	#print("add_hotbar_item")
+	if is_item_assigned_to_hotbar(item, true):
 		return false
 	for i in range(hotbar_size):
 		if hotbar_inventory[i] == null:
@@ -195,8 +218,13 @@ func unassign_hotbar_item(item_type, item_effect):
 	return false
 
 # Prevents duplicate item assignment
-func is_item_assigned_to_hotbar(item_to_check):
-	return item_to_check in hotbar_inventory
+func is_item_assigned_to_hotbar(item_to_check, assigned):
+	#print(item_to_check)
+	#print("is_item_assigned_to_hotbar??")
+	if item_to_check and assigned:
+		return item_to_check in hotbar_inventory
+	else:
+		return false
 
 # Swaps items in the inventory based on their indices
 func swap_inventory_items(index1, index2):
@@ -219,21 +247,26 @@ func swap_hotbar_items(index1, index2):
 	return true
 
 func use_item(item_type: String, item_effect: String) -> void:
+	item_type = Stats.item_name_selected
 	for i in range(inventory.size()):
 		var item = inventory[i]
-		if item != null and item["type"] == item_type and item["effect"] == item_effect:
+		if item != null and item["name"] == item_type and item["effect"] == item_effect:
 			if item.has("durability") and item["durability"] != null:
 				item["durability"] -= 1
 				#print(item["durability"], "durabilidad del objeto")
 				if item["durability"] <= 0:
 					inventory[i] = null
 					Stats.item_selected = ""
+					Stats.item_name_selected = ""
+					Global.player_node.check_hand_item()
 					AudioManager.sound.stream = load("res://audio/sound/stardew/broken_weapon.ogg")
 					AudioManager.sound.play()
 					for j in range(hotbar_inventory.size()):
-						if hotbar_inventory[j] != null and hotbar_inventory[j]["type"] == item_type and hotbar_inventory[j]["effect"] == item_effect:
+						if hotbar_inventory[j] != null and hotbar_inventory[j]["name"] == item_type and hotbar_inventory[j]["effect"] == item_effect:
 							hotbar_inventory[j] = null
-					inventory_updated.emit()  # Solo si se rompe completamente
+					#print(inventory[i])
+					#inventory[i] = null
+					item_updated.emit(i)
 				else:
 					item_updated.emit(i)  # 👈 Nueva señal solo para este índice
 				return
@@ -281,3 +314,13 @@ func spawn_item(data, position):
 ##NEW DAY
 func new_day():
 	pass
+
+func check_durability():
+	if Stats.item_name_selected.contains("WOODEN"):
+		return 2
+	elif Stats.item_name_selected.contains("STONE"):
+		return 3
+	else:
+		return 1
+
+var mystery_box = true

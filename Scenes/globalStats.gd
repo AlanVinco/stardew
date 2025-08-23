@@ -47,7 +47,9 @@ var item_gift = "":
 		
 @export var girl_points = {"Havany":{"points":0},"npc_Stelyra":{"points":0}, "npc_Irla":{"points":0}, "npc_Chizu":{"points":0}, "npc_Otziri":{"points":0},}
 
-@export var money: int = 10000:
+@export var first_time = true
+
+@export var money: int = 0:
 	set(value):
 		money = value
 		emit_signal("money_changed")
@@ -59,7 +61,7 @@ var item_gift = "":
 		day = value
 		emit_signal("new_day")
 		
-@export var crafting_phase := "piedra"
+@export var crafting_phase := "madera"
 
 @export var sell_list = []
 

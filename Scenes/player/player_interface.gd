@@ -79,6 +79,10 @@ func check_armor_image():
 		"PLANT ARMOR":
 			player.texture = load("res://Assets/ui/interface_player/player_armor_1.png")
 			btn_remove.visible = true
+		"STONE ARMOR":
+			player.texture = load("res://Assets/ui/interface_player/player_armor_2.png")
+			btn_remove.visible = true
+			
 func check_unlock_hab():
 	match GlobalStats.crafting_phase:
 		"madera":
@@ -102,6 +106,8 @@ func check_stats():
 func total_damage():
 	if Stats.item_name_selected.contains("WOODEN"):
 		return 10
+	if Stats.item_name_selected.contains("STONE"):
+		return 20
 	else:
 		return 0
 
@@ -128,4 +134,6 @@ func drop_armor():
 	match GlobalStats.armor:
 		"PLANT ARMOR":
 			Global.spawn_item(Global.spawnable_items[53], Global.player_node.position)
+		"STONE ARMOR":
+			Global.spawn_item(Global.spawnable_items[54], Global.player_node.position)
 	

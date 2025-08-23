@@ -81,6 +81,13 @@ animations = [{
 
 [node name="Girl3" instance=ExtResource("1_h5vc6")]
 npc_name = "npc_Chizu"
+regalo_por_fase = {
+0: ["GRAY TROUT"],
+1: ["MOON"],
+2: ["MOON CATFISH"],
+3: [" CATFISH"],
+4: ["MOON"]
+}
 
 [node name="Anim" type="AnimatedSprite2D" parent="." index="8"]
 sprite_frames = SubResource("SpriteFrames_h5vc6")

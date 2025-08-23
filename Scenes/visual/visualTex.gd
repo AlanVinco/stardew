@@ -53,6 +53,7 @@ func _on_btn_exit_pressed() -> void:
 #girl 
 func load_girl_data():
 	girl = VisualManager.visual_text_girl_data.girlName
+	AudioManager.start_song(str(girl)+"_THEME")
 	map = VisualManager.visual_text_girl_data.map
 	sceneName = VisualManager.visual_text_girl_data.sceneName
 	codeText = VisualManager.visual_text_girl_data.sceneCodeTxt
@@ -105,3 +106,75 @@ func _on_btn_sex_pressed() -> void:
 func exit():
 	AudioManager.check_music()
 	GlobalStats.change_scene_async(map)
+
+
+func _on_btn_cita_pressed() -> void:
+	#si no cumple con los requisitos:
+	options_container.visible = false
+	btn_exit.visible = false
+	
+	if girl_points <60:
+		#cambiar a imagen
+		
+		action = "angry"
+		next_action = "close"
+		sceneName = str(girl)+"_angry"
+		codeText = str(girl)+"_angry"
+		create_girl_animation()
+	create_text(sceneName, codeText)
+
+
+func _on_btn_gift_pressed() -> void:
+	#si no cumple con los requisitos:
+	options_container.visible = false
+	btn_exit.visible = false
+	
+	if girl_points <30:
+		#cambiar a imagen
+		
+		action = "angry"
+		sceneName = str(girl)+"_angry"
+		codeText = str(girl)+"_angry"
+		create_girl_animation()
+		sceneName = str(girl)+"_negacion"
+		codeText = str(girl)+"_negacion"
+		print(str(girl)+"_negacion")
+	elif girl_points >=30 and girl_points<60:
+		sceneName = str(girl)+"_darA"
+		codeText = str(girl)+"_darA"
+	elif girl_points >=60 and girl_points<90:
+		sceneName = str(girl)+"_darB"
+		codeText = str(girl)+"_darB"
+	elif girl_points >=90 and girl_points<120:
+		sceneName = str(girl)+"_darC"
+		codeText = str(girl)+"_darC"
+	elif girl_points >=120 and girl_points<150:
+		sceneName = str(girl)+"_darD"
+		codeText = str(girl)+"_darD"
+	
+	create_text(sceneName, codeText)
+
+func _on_btn_estatua_pressed() -> void:
+	options_container.visible = false
+	btn_exit.visible = false
+	
+	sceneName = str(girl)+"_estatua"
+	codeText = str(girl)+"_estatua"
+	create_text(sceneName, codeText)
+
+
+func _on_btn_you_pressed() -> void:
+	options_container.visible = false
+	btn_exit.visible = false
+	
+	sceneName = str(girl)+"_presentacion"
+	codeText = str(girl)+"_presentacion"
+	create_text(sceneName, codeText)
+
+func _on_btn_hombre_pressed() -> void:
+	options_container.visible = false
+	btn_exit.visible = false
+	
+	sceneName = str(girl)+"_hombres"
+	codeText = str(girl)+"_hombres"
+	create_text(sceneName, codeText)

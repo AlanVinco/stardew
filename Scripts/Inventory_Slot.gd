@@ -26,14 +26,75 @@ func _ready():
 	Global.item_updated.connect(_on_item_updated)
 	#Global.inventory_updated.connect(_on_inventory_updated) # si quieres mantenerlo
 
-func _on_item_updated(index):
-	if slot_index == index:
+func _on_item_updated(index: int) -> void:
+	# Solo actualiza si este slot correspondie al índice actualizado
+	#if slot_index != index:
+		#if get_parent():
+			#if get_parent().is_in_group("hotbar"):
+				#var hotbar_item = Global.hotbar_inventory[slot_index]
+				#if hotbar_item != null:
+					#if hotbar_item["quantity"] > 0 or (hotbar_item.has("durability") and hotbar_item["durability"] != null and hotbar_item["durability"] >= 1):
+						#set_hot_bar_item(hotbar_item)
+						#update_durability_bar(hotbar_item)
+					#else:
+						##si quantity es menor igual a 
+						#Global.hotbar_inventory[slot_index] = null
+						#item = null
+						#set_empty()
+				#else:
+					#set_empty()
+
+	# ¿De dónde viene el update? inventario o hotbar
+	if not get_parent():
+		set_empty()
+		return
+
+	# --- INVENTORY ---
+	elif get_parent().is_in_group("inventory"):
 		var updated_item = Global.inventory[slot_index]
 		if updated_item != null:
 			set_item(updated_item)
+			update_durability_bar(updated_item)
 		else:
 			set_empty()
 
+	# --- HOTBAR ---
+	elif get_parent().is_in_group("hotbar"):
+		var item_to_update = Global.inventory[index]
+		var find_index_hotbar = Global.hotbar_inventory.find(item_to_update)
+		var item_on_index_hotbar = Global.hotbar_inventory[slot_index]
+		if slot_index == find_index_hotbar:
+			if item_to_update:
+				if item_to_update["quantity"] > 0 or (item_to_update.has("durability") and item_to_update["durability"] != null and item_to_update["durability"] >= 1):
+					set_hot_bar_item(item_to_update)
+					update_durability_bar(item_to_update)
+			else:
+				#Global.hotbar_inventory[slot_index] = null
+				item = null
+				set_empty()
+		else:
+			#si no es el index pero ya contiene un objeto no hagas nada, 
+			if item_on_index_hotbar == null:
+				pass
+			elif item_on_index_hotbar["quantity"] > 0 or (item_on_index_hotbar.has("durability") and item_on_index_hotbar["durability"] != null and item_on_index_hotbar["durability"] >= 1):
+				if item_to_update and Global.hotbar_inventory[slot_index].name:
+					if item_to_update.name == Global.hotbar_inventory[slot_index].name:
+						update_durability_bar_new(item_to_update)
+					#print(item_to_update.name)
+					#print(Global.hotbar_inventory[slot_index].name)
+				#if item_to_update == Global.hotbar_inventory[find_index_hotbar]:
+					#update_durability_bar(item_to_update)
+				#else:
+					#print(item_to_update, "item to update")
+					#print(Global.hotbar_inventory[slot_index], "hotbar_item")
+					#print(Global.hotbar_inventory, "hotar_inventory global")
+					#update_durability_bar_new(item_to_update)
+					
+				
+			else:
+				Global.hotbar_inventory[slot_index] = null
+				item = null
+				set_empty()
 
 #func _ready() -> void:
 	#durability_bar.get("theme_override_styles/fill").bg_color = Color("fb6000")
@@ -56,10 +117,31 @@ func _on_item_button_mouse_exited():
 
 # Default empty slot
 func set_empty():
+	#print("vuelvelo empty")
+	item = null
 	icon.texture = null
 	quantity_label.text = ""
+	usage_panel.visible = false
+	durability_bar.visible = false
+	#item_name.text = ""
+	#item_type.text = ""
 
 # Set slot item with its values from the dictionary
+func set_hot_bar_item(new_item):
+	item = new_item
+	icon.texture = item["texture"]
+	quantity_label.text = str(item["quantity"])
+	item_name.text = str(item["name"])
+	item_type.text = str(item["type"])
+
+	if item["effect"] != "":
+		item_effect.text = str("+ ", item["effect"])
+	else:
+		item_effect.text = ""
+
+	update_assignament_status()
+
+
 func set_item(new_item):
 	item = new_item
 	icon.texture = item["texture"]
@@ -73,7 +155,7 @@ func set_item(new_item):
 		item_effect.text = ""
 
 	update_assignament_status()
-	update_durability_bar()
+	update_durability_bar(new_item)
 
 
 ## Remove item from inventory and drop it back into the world        		
@@ -289,7 +371,8 @@ func _on_use_button_pressed():
 			print("Player could not be found")
 
 func update_assignament_status():
-	is_assigned = Global.is_item_assigned_to_hotbar(item)
+	
+	is_assigned = Global.is_item_assigned_to_hotbar(item, is_assigned)
 	if is_assigned:
 		assign_button.text = "txt_desasig"
 	else:
@@ -351,25 +434,48 @@ func _on_gift_button_pressed() -> void:
 			Global.remove_hotbar_item(item["type"], item["effect"])
 			GlobalStats.item_gift = item["name"]
 
-func update_durability_bar():
-	pass
-	##durability_bar.get("theme_override_styles/fill").bg_color = Color(0, 1, 0)
-	#if item.has("durability") and item["durability"] != null:
-		#durability_bar.visible = true
-		#var max_durability = item.get("max_durability", item["durability"]) # Puedes definir max_durability si quieres
-		##print(item["durability"], "DURABILIDAD EN PORCENT")
-		#var percent = int((item["durability"] / max_durability) * 100.0)
-		#durability_bar.value = percent
-#
+func update_durability_bar(new_item):
+	#print(item)
+	#durability_bar.get("theme_override_styles/fill").bg_color = Color(0, 1, 0)
+	if item.has("durability") and item["durability"] != null:
+		durability_bar.visible = true
+		var max_durability = float(item["max_durability"]) # Puedes definir max_durability si quieres
+		#print(item["durability"], "DURABILIDAD EN PORCENT")
+		var percent = (float(item["durability"]) / float(item["max_durability"])) * 100.0
+		durability_bar.value = float(percent)
 		## Colorea según porcentaje
+		durability_bar.get("theme_override_styles/fill").bg_color = Color(0, 1, 0) # verde
 		#if percent > 60:
 			#durability_bar.get("theme_override_styles/fill").bg_color = Color(0, 1, 0) # verde
 		#elif percent > 30:
 			#durability_bar.get("theme_override_styles/fill").bg_color = Color(1, 1, 0) # amarillo
 		#else:
 			#durability_bar.get("theme_override_styles/fill").bg_color = Color(1, 0, 0) # rojo
-	#else:
-		#durability_bar.visible = false
+	else:
+		durability_bar.visible = false
+
+func update_durability_bar_new(new_item):
+	#print(item)
+	#durability_bar.get("theme_override_styles/fill").bg_color = Color(0, 1, 0)
+	if new_item.has("durability") and new_item["durability"] != null:
+		durability_bar.visible = true
+		var max_durability = float(new_item["max_durability"]) # Puedes definir max_durability si quieres
+		#print(new_item["durability"], "DURABILIDAD EN PORCENT")
+		var percent = (float(new_item["durability"]) / float(new_item["max_durability"])) * 100.0
+		durability_bar.value = float(percent)
+		## Colorea según porcentaje
+		durability_bar.get("theme_override_styles/fill").bg_color = Color(0, 1, 0) # verde
+		#if percent > 60:
+			#durability_bar.get("theme_override_styles/fill").bg_color = Color(0, 1, 0) # verde
+		#elif percent > 30:
+			#durability_bar.get("theme_override_styles/fill").bg_color = Color(1, 1, 0) # amarillo
+		#else:
+			#durability_bar.get("theme_override_styles/fill").bg_color = Color(1, 0, 0) # rojo
+	else:
+		durability_bar.visible = false
+
+
+
 
 ##vender
 func _on_btn_sell_pressed() -> void:
@@ -455,6 +561,10 @@ func check_value(data):
 			return 3800
 		"SNAKE EGG":
 			return 250
+		"OLD FEMALE SNAKE":
+			return 3000
+		"OLD MALE SNAKE":
+			return 3200
 		"POISON":
 			return 1200
 		"SNAKE SCALE":
@@ -483,9 +593,11 @@ func check_value(data):
 			return 110
 		"MOON CATFISH":
 			return 120
+		"SLIME BALL":
+			return 20
 		
 		_:
-			return 0
+			return 1
 
 func spawn_animal(animal: String, animal_data: Dictionary):
 	var animal_scene = ""

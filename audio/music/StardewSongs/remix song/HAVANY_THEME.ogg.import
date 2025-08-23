@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cp5gyfht861lt"
+path="res://.godot/imported/HAVANY_THEME.ogg-685ad4291ffb0b0c17ef0641802a9052.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/StardewSongs/remix song/HAVANY_THEME.ogg"
+dest_files=["res://.godot/imported/HAVANY_THEME.ogg-685ad4291ffb0b0c17ef0641802a9052.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

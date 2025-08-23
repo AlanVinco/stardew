@@ -1,23 +1,19 @@
-[gd_scene load_steps=63 format=4 uid="uid://bsyctl24lt3px"]
+[gd_scene load_steps=59 format=4 uid="uid://bsyctl24lt3px"]
 
 [ext_resource type="Script" uid="uid://dwn1pf7h2d58v" path="res://Scripts/Main.gd" id="1_52wjs"]
 [ext_resource type="Texture2D" uid="uid://cq1wr6sfasjta" path="res://Assets/tiles/Vegetation.png" id="2_h1m7h"]
 [ext_resource type="Texture2D" uid="uid://bg8vfbf8y7t3m" path="res://Assets/tiles/Grass.png" id="2_jw32o"]
 [ext_resource type="Texture2D" uid="uid://bdse3x41hyobr" path="res://Assets/tiles/alltiles/TilesFuente.png" id="4_fq0cl"]
-[ext_resource type="PackedScene" uid="uid://mfeavq58ovhk" path="res://Scenes/Inventory_Item.tscn" id="4_ionxk"]
 [ext_resource type="Texture2D" uid="uid://cdqr8qqqka3ra" path="res://Assets/tiles/alltiles/alquimist.png" id="5_kpo4j"]
 [ext_resource type="Texture2D" uid="uid://cttscmc1c3ee5" path="res://Assets/tiles/alltiles/castle.png" id="6_4n42c"]
-[ext_resource type="Texture2D" uid="uid://bhv62sxj4gvpb" path="res://Assets/items/item_3.png" id="6_jw32o"]
 [ext_resource type="Texture2D" uid="uid://b5fg0mhtp2r6i" path="res://Assets/tiles/alltiles/Tiles cueva.png" id="6_xvtyr"]
 [ext_resource type="Texture2D" uid="uid://dp0btaqed6b0" path="res://Assets/tiles/alltiles/Dungeon_Tiles.png" id="7_c5snn"]
 [ext_resource type="Texture2D" uid="uid://cswcpe0gggwaq" path="res://Assets/tiles/alltiles/Vegetation.png" id="7_u7mjy"]
-[ext_resource type="Texture2D" uid="uid://ctaslps54opsy" path="res://Assets/items/item_1.png" id="7_vy5pj"]
 [ext_resource type="PackedScene" uid="uid://b88ffk5acsfo6" path="res://Scenes/Player.tscn" id="8_0cn3h"]
 [ext_resource type="Texture2D" uid="uid://ivrof5br7dfx" path="res://Assets/tiles/alltiles/Farm.png" id="8_xvtyr"]
 [ext_resource type="Texture2D" uid="uid://d3mohjxiuarea" path="res://Assets/tiles/alltiles/Furniture.png" id="9_u7mjy"]
 [ext_resource type="Texture2D" uid="uid://ccgj6bd3l7fhi" path="res://Assets/tiles/alltiles/LIBARY ASSET.png" id="10_4yxf6"]
 [ext_resource type="AudioStream" uid="uid://ch3bc185umgfh" path="res://sonidos/music/RANCH_THEME.ogg" id="11_4kpch"]
-[ext_resource type="Texture2D" uid="uid://drg1o5fhfwv4d" path="res://Assets/items/item_10.png" id="11_erwvk"]
 [ext_resource type="Texture2D" uid="uid://bd4y40j6t27jk" path="res://Assets/tiles/alltiles/otras tumbas.png" id="11_qta6b"]
 [ext_resource type="Texture2D" uid="uid://bpk8ya3fcl6pd" path="res://Assets/tiles/alltiles/plants.png" id="14_4yxf6"]
 [ext_resource type="PackedScene" uid="uid://bfidj6pymlcbx" path="res://Scenes/test/test_tile.tscn" id="15_h1m7h"]
@@ -5657,24 +5653,6 @@ tile_set = SubResource("TileSet_3tgeq")
 [node name="AguaTile2" type="TileMapLayer" parent="Tiles"]
 tile_map_data = PackedByteArray("AAA1ACYAAAAWABEAAAA2ACYAAAAXABEAAAA3ACYAAAAXABEAAAA4ACYAAAAXABEAAAA5ACYAAAAXABEAAAA6ACYAAAAXABEAAAA7ACYAAAAXABEAAAA8ACYAAAAXABEAAAA9ACYAAAAXABEAAAA+ACYAAAAXABEAAAA/ACYAAAAXABEAAABAACYAAAAXABEAAABBACYAAAAXABEAAABCACYAAAAXABEAAABDACYAAAAXABEAAABEACYAAAAXABEAAABFACYAAAAYABEAAABFAB8AAAAYABAAAABFACAAAAAYABAAAABFACEAAAAYABAAAABFACIAAAAYABAAAABFACMAAAAYABAAAABFACQAAAAYABAAAABFACUAAAAYABAAAAA1ACAAAAAWABAAAAA1ACEAAAAWABAAAAA1ACIAAAAWABAAAAA1ACMAAAAWABAAAAA1ACQAAAAWABAAAAA1ACUAAAAWABAAAAA1AB8AAAAWABAAAAA1AB4AAAAWAA8AAAA2AB4AAAAXAA8AAAA3AB4AAAAXAA8AAAA4AB4AAAAXAA8AAAA5AB4AAAAXAA8AAAA6AB4AAAAXAA8AAAA7AB4AAAAXAA8AAAA8AB4AAAAXAA8AAAA9AB4AAAAXAA8AAAA+AB4AAAAXAA8AAAA/AB4AAAAXAA8AAABAAB4AAAAXAA8AAABBAB4AAAAXAA8AAABCAB4AAAAXAA8AAABDAB4AAAAXAA8AAABEAB4AAAAXAA8AAABFAB4AAAAYAA8AAAA3ACMAAAAUABEAAAA3ACQAAAAUABIAAAA4ACMAAAAVABEAAAA4ACQAAAAVABIAAABCACMAAAAVABAAAABBACAAAAAVAA8AAAA7ACAAAAATAA8AAAA7ACEAAAATABAAAAA8ACAAAAAUAA8AAAA8ACEAAAAUABAAAAA9ACQAAAATABEAAABAACQAAAAWABUAAAA/ACIAAAAYABYAAAA3ACAAAAAYABcAAAA7ACMAAAAXABcAAAA5ACUAAAAWABcAAAA5ACIAAAAXABUAAAA=")
 tile_set = SubResource("TileSet_3tgeq")
-
-[node name="Inventory_Item3" parent="." instance=ExtResource("4_ionxk")]
-position = Vector2(345, 317)
-item_type = "HOE"
-item_name = "SILVER HOE"
-item_texture = ExtResource("6_jw32o")
-
-[node name="Inventory_Item4" parent="." instance=ExtResource("4_ionxk")]
-position = Vector2(295, 295)
-item_type = "BUCKET"
-item_name = "SILVER BUCKET"
-item_texture = ExtResource("7_vy5pj")
-
-[node name="Inventory_Item8" parent="." instance=ExtResource("4_ionxk")]
-position = Vector2(388, 297)
-item_type = "PICKAXE"
-item_name = "SILVER PICKAXE"
-item_texture = ExtResource("11_erwvk")
 
 [node name="Items" type="Node2D" parent="."]
 y_sort_enabled = true

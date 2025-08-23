@@ -1,20 +1,23 @@
-[gd_scene load_steps=4 format=3 uid="uid://cg3xgywq78jbl"]
+[gd_scene load_steps=5 format=3 uid="uid://cg3xgywq78jbl"]
 
 [ext_resource type="Script" uid="uid://2gs73ryqggfc" path="res://Scenes/objects/wood.gd" id="1_uoppb"]
-[ext_resource type="Texture2D" uid="uid://dgtngrud0qnhe" path="res://Assets/items/item_6.png" id="2_uoppb"]
+[ext_resource type="Texture2D" uid="uid://bamcfls02imiq" path="res://Assets/tiles/alltiles/Tree.png" id="2_uoppb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0w1jb"]
+atlas = ExtResource("2_uoppb")
+region = Rect2(530.741, 164.553, 41.0383, 59.5772)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8euer"]
-size = Vector2(43, 40)
+size = Vector2(43, 59)
 
 [node name="wood" type="Node2D" groups=["object"]]
-z_index = 5
 z_as_relative = false
 script = ExtResource("1_uoppb")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("2_uoppb")
+texture = SubResource("AtlasTexture_0w1jb")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="."]
 position = Vector2(21, 7)
@@ -38,7 +41,7 @@ collision_layer = 32
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(21.5, 20)
+position = Vector2(21.5, 29.5)
 shape = SubResource("RectangleShape2D_8euer")
 
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

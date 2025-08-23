@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Stardew Mamis"
-run/main_scene="uid://b45frwhih5vnv"
+run/main_scene="uid://bsyctl24lt3px"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -24,11 +24,11 @@ NpcManager="*res://Globales/NPCManager.gd"
 TranslationManager="*res://Scripts/TranslationManager.gd"
 GlobalText="*res://Scenes/text/text.tscn"
 GlobalStats="*res://Scenes/globalStats.gd"
-AudioManager="*res://Scenes/audio_manager.tscn"
 FarmManager="*res://Scripts/FarmManager.gd"
 ClickAnimations="*res://Scenes/player/click_animations.tscn"
 ObjectsManager="*res://Scripts/ObjectsManager.gd"
 VisualManager="*res://Scenes/visualManager.gd"
+AudioManager="*res://Scenes/audio_manager.tscn"
 
 [display]
 
@@ -49,6 +49,8 @@ object=""
 plants=""
 fish_osbtacule=""
 enemy=""
+hotbar=""
+inventory=""
 
 [gui]
 
@@ -130,7 +132,7 @@ ESC={
 [internationalization]
 
 locale/translations=PackedStringArray("res://language/stardew_keys.en.translation", "res://language/stardew_keys.es.translation")
-locale/test="es"
+locale/test="en"
 
 [layer_names]
 

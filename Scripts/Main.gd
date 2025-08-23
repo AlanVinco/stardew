@@ -17,6 +17,7 @@ func _ready():
 	spawn_random_objects(10)
 	player_position()
 	check_animals()
+	is_first_time()
 	
 	##saber si esta o no en el mapa
 	var data = NpcManager.get_npc_data("npc_havany")
@@ -195,3 +196,27 @@ func spawn_plantable_area():
 			var area_instance = plantable_area_scene.instantiate()
 			area_instance.position = position
 			area_plantable.add_child(area_instance)
+
+func is_first_time():
+	if GlobalStats.first_time:
+		GlobalStats.first_time = false
+		Global.add_item({
+			"type": "AXE",
+			"name": "WOODEN AXE",
+			"effect": "",
+			"quantity": 1,
+			"texture": preload("res://Assets/crafting/craft_portada/wood/item_wood_axe.png"),
+			"scene_path": "res://Scenes/Inventory_Item.tscn",
+			"stackeable": false,    # ← herramienta no stackeable
+			"durability": 90,
+			"max_durability": 90,       # ← durabilidad inicial
+		})
+		#Global.add_item({
+			#"type": "FISH LVL 1",
+			#"name": "FISH LVL 1",
+			#"effect": "HEAL ENERGY",
+			#"quantity": 1,
+			#"texture": preload("res://Assets/cooking/recetas/item_fish1_cook.png"),
+			#"scene_path": "res://Scenes/Inventory_Item.tscn",
+			#"stackeable": true,    # ← herramienta no stackeable
+		#},)

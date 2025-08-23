@@ -146,6 +146,7 @@ func display_text(text_to_display):
 
 
 func _start_talking_animation(node):
+	print("animation")
 	emit_signal("start_talk_animation")
 	var base_scale = node.scale
 	var tween = create_tween().set_loops()  # Loops infinitos

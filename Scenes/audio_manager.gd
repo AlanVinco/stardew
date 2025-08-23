@@ -50,6 +50,12 @@ var clip_durations = {
 	"CAVE_THEME":195.0,
 	"NIGHT_LATE_THEME":199.0,
 	"CEMENTERY_THEME":204.0,
+	"npc_Otziri_THEME":94.0,
+	"Havany_THEME":241.0,
+	"npc_Chizu_THEME":169.0,
+	"npc_Irla_THEME":165.0,
+	"npc_Stelyra_THEME":160.0,
+	"NEW DAY":185.0,
 	# Agrega más clips y su duración aquí
 }
 
@@ -104,7 +110,7 @@ func _ready() -> void:
 	GlobalStats.time_changed.connect(ambience_sounds)
 
 func ambience_sounds():
-	#check_music()
+	check_music()
 	match GlobalStats.timeLights:
 		"day":
 			ambience.stream = load("res://audio/sound/stardew/birds3.ogg")

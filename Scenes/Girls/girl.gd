@@ -32,6 +32,7 @@ func _init() -> void:
 	load_npc_horarios()
 
 func _ready():
+	TranslationManager.load_translations("res://language/testjson.json")
 	check_girl_npc()
 	# Escuchar el tiempo global
 	
@@ -69,10 +70,12 @@ func _on_time_updated(_formatted_time: String, hour: int, _minute: int):
 
 func move_to_target(target_pos: Vector2):
 	if target_pos != null:
-		agent.target_position = target_pos
-		is_walking = true
+		if agent:
+			agent.target_position = target_pos
+			is_walking = true
 
 func _physics_process(delta):
+	#if agent.target_position:
 	if is_walking and agent.is_navigation_finished() == false:
 		var next_point = agent.get_next_path_position()
 		var direction = (next_point - global_position).normalized()
@@ -109,14 +112,16 @@ func dar_regalo(regalo: String):
 		emit_signal("regalo_aceptado", "regalo_correcto_fase_%d" % fase_actual)
 		if puntos_reputacion == 15 or puntos_reputacion == 15 or puntos_reputacion == 30 or puntos_reputacion == 45 or puntos_reputacion == 60 or puntos_reputacion == 75 or puntos_reputacion == 90 or puntos_reputacion == 105 or puntos_reputacion == 120 or puntos_reputacion == 135 or puntos_reputacion == 150: 
 			$HearthSound.play()
-		start_dialog()
+		start_dialog("_regalo")
 	else:
 		if regalo_valido_en_fase_anterior(regalo):
 			emit_signal("regalo_rechazado", "regalo_fuera_de_fase_%d" % fase_actual)
 			print("YA ME LO HABIAS DADO...")
+			start_dialog("_no_regalo")
 		else:
 			emit_signal("regalo_invalido", "regalo_no_gusta")
 			print("NO ME GUSTAAAAA")
+			start_dialog("_no_regalo")
 	
 	check_points()
 	save_girl_points()
@@ -130,9 +135,10 @@ func regalo_valido_en_fase_anterior(regalo: String) -> bool:
 				return true
 	return false
 
-func start_dialog():
-	GlobalText.sceneName = "SALUDO1"
-	GlobalText.sceneCodeTxt = "TXT"
+func start_dialog(state):
+	
+	GlobalText.sceneName = str(npc_name)+str(state)
+	GlobalText.sceneCodeTxt = str(npc_name)+str(state)
 	GlobalText._on_all_texts_displayed()
 
 ##ui
@@ -203,28 +209,90 @@ func check_points():
 
 func check_girl_npc():
 	#print(npc_name)
-	GlobalStats.girl_points[npc_name].points
-	print(GlobalStats.girl_points[npc_name].points)
+	puntos_reputacion = GlobalStats.girl_points[npc_name].points
+	print(GlobalStats.girl_points[npc_name].points, " ", npc_name)
 
 func save_girl_points():
 	GlobalStats.girl_points[npc_name].points = puntos_reputacion
 
 #dinero
 func _on_btn_money_pressed() -> void:
+	Global.player_node.can_move = true
 	var amount = int($InventoryUI/InventoryUIGift.old_text)
 	if GlobalStats.money >= amount:
 		GlobalStats.money-= amount
+		if npc_name == "npc_Irla":
+			if puntos_reputacion <30:
+				#pide 1000
+				if amount >=100:
+					puntos_reputacion += PUNTOS_POR_REGALO
+					puntos_reputacion = clamp(puntos_reputacion, 0, MAX_PUNTOS)
+					#emit_signal("regalo_aceptado", "regalo_correcto_fase_%d" % fase_actual)
+					if puntos_reputacion == 15 or puntos_reputacion == 15 or puntos_reputacion == 30 or puntos_reputacion == 45 or puntos_reputacion == 60 or puntos_reputacion == 75 or puntos_reputacion == 90 or puntos_reputacion == 105 or puntos_reputacion == 120 or puntos_reputacion == 135 or puntos_reputacion == 150: 
+						$HearthSound.play()
+					start_dialog("_regalo")
+				else:
+					start_dialog("_no_dinero")
+			elif puntos_reputacion <60 and puntos_reputacion>=30:
+				#pide 1000
+				if amount >=1000:
+					puntos_reputacion += PUNTOS_POR_REGALO
+					puntos_reputacion = clamp(puntos_reputacion, 0, MAX_PUNTOS)
+					#emit_signal("regalo_aceptado", "regalo_correcto_fase_%d" % fase_actual)
+					if puntos_reputacion == 15 or puntos_reputacion == 15 or puntos_reputacion == 30 or puntos_reputacion == 45 or puntos_reputacion == 60 or puntos_reputacion == 75 or puntos_reputacion == 90 or puntos_reputacion == 105 or puntos_reputacion == 120 or puntos_reputacion == 135 or puntos_reputacion == 150: 
+						$HearthSound.play()
+					start_dialog("_regalo")
+				else:
+					start_dialog("_no_dinero")
+			elif puntos_reputacion <90 and puntos_reputacion>=60:
+				#pide 1000
+				if amount >=10000:
+					puntos_reputacion += PUNTOS_POR_REGALO
+					puntos_reputacion = clamp(puntos_reputacion, 0, MAX_PUNTOS)
+					#emit_signal("regalo_aceptado", "regalo_correcto_fase_%d" % fase_actual)
+					if puntos_reputacion == 15 or puntos_reputacion == 15 or puntos_reputacion == 30 or puntos_reputacion == 45 or puntos_reputacion == 60 or puntos_reputacion == 75 or puntos_reputacion == 90 or puntos_reputacion == 105 or puntos_reputacion == 120 or puntos_reputacion == 135 or puntos_reputacion == 150: 
+						$HearthSound.play()
+					start_dialog("_regalo")
+				else:
+					start_dialog("_no_dinero")
+			elif puntos_reputacion <120 and puntos_reputacion>=90:
+				#pide 1000
+				if amount >=100000:
+					puntos_reputacion += PUNTOS_POR_REGALO
+					puntos_reputacion = clamp(puntos_reputacion, 0, MAX_PUNTOS)
+					#emit_signal("regalo_aceptado", "regalo_correcto_fase_%d" % fase_actual)
+					if puntos_reputacion == 15 or puntos_reputacion == 15 or puntos_reputacion == 30 or puntos_reputacion == 45 or puntos_reputacion == 60 or puntos_reputacion == 75 or puntos_reputacion == 90 or puntos_reputacion == 105 or puntos_reputacion == 120 or puntos_reputacion == 135 or puntos_reputacion == 150: 
+						$HearthSound.play()
+					start_dialog("_regalo")
+				else:
+					start_dialog("_no_dinero")
+			elif puntos_reputacion <150 and puntos_reputacion>=120:
+				#pide 1000
+				if amount >=1000000:
+					puntos_reputacion += PUNTOS_POR_REGALO
+					puntos_reputacion = clamp(puntos_reputacion, 0, MAX_PUNTOS)
+					#emit_signal("regalo_aceptado", "regalo_correcto_fase_%d" % fase_actual)
+					if puntos_reputacion == 15 or puntos_reputacion == 15 or puntos_reputacion == 30 or puntos_reputacion == 45 or puntos_reputacion == 60 or puntos_reputacion == 75 or puntos_reputacion == 90 or puntos_reputacion == 105 or puntos_reputacion == 120 or puntos_reputacion == 135 or puntos_reputacion == 150: 
+						$HearthSound.play()
+					start_dialog("_regalo")
+				else:
+					start_dialog("_no_dinero")
+			save_girl_points()
+			check_points()
+		else:
+			start_dialog("_no_regalo")
+		
 	Global.is_gift = false
 	inventory_ui.visible = false
 	##agregar script de la chica rica
 
 
 func _on_btn_talk_pressed() -> void:
-	#start_dialog()
 ## talk
-	VisualManager.visual_text_girl_data.girlName = npc_name
-	VisualManager.visual_text_girl_data.map = get_parent().scene_file_path
-	VisualManager.visual_text_girl_data.girlName = npc_name
-	VisualManager.visual_text_girl_data.sceneName = "SALUDO1"
-	VisualManager.visual_text_girl_data.sceneCodeTxt = "TXT"
-	GlobalStats.change_scene_async("res://Scenes/visual/visualTex.tscn")
+	if puntos_reputacion <= 120:
+		VisualManager.visual_text_girl_data.girlName = npc_name
+		VisualManager.visual_text_girl_data.map = get_parent().scene_file_path
+		VisualManager.visual_text_girl_data.sceneName = str(npc_name)+"_saludo_normal"
+		VisualManager.visual_text_girl_data.sceneCodeTxt = str(npc_name)+"_saludo_normal"
+		GlobalStats.change_scene_async("res://Scenes/visual/visualTex.tscn")
+	##else cambiar animacion para vestimenta

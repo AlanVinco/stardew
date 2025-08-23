@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://bdvbmyvee2lri"]
+[gd_scene load_steps=27 format=3 uid="uid://bdvbmyvee2lri"]
 
 [ext_resource type="Script" uid="uid://brtketmo63a3c" path="res://Scenes/audio_manager.gd" id="1_x3jwi"]
 [ext_resource type="AudioStream" uid="uid://b5e7nnwb254qi" path="res://audio/sound/stardew/birds3.ogg" id="2_x3jwi"]
@@ -15,13 +15,19 @@
 [ext_resource type="AudioStream" uid="uid://cws87rgh58q5i" path="res://audio/music/closer-final.mp3" id="11_8igv3"]
 [ext_resource type="AudioStream" uid="uid://04316lm8dm07" path="res://audio/music/StardewSongs/remix song/CEMENTERY_THEME.ogg" id="11_s7ae5"]
 [ext_resource type="AudioStream" uid="uid://c0rj53sr2psq" path="res://audio/music/StardewSongs/remix song/CAVE_THEME.ogg" id="11_w4e61"]
+[ext_resource type="AudioStream" uid="uid://bjhwlpcnrmq44" path="res://audio/music/StardewSongs/MENU_INTERFACE_LOOP.mp3" id="12_w4e61"]
+[ext_resource type="AudioStream" uid="uid://cgaliicna2mav" path="res://audio/music/StardewSongs/remix song/OTZIRI_THEME.ogg" id="13_uebr4"]
+[ext_resource type="AudioStream" uid="uid://cp5gyfht861lt" path="res://audio/music/StardewSongs/remix song/HAVANY_THEME.ogg" id="14_ype7x"]
 [ext_resource type="AudioStream" uid="uid://dq35tg18kgjiv" path="res://audio/music/StardewSongs/AFTERNON_THEME.ogg" id="15_58qpp"]
 [ext_resource type="AudioStream" uid="uid://b148eana0vm6q" path="res://audio/music/StardewSongs/NIGHT_THEME.ogg" id="15_x3jwi"]
-[ext_resource type="AudioStream" uid="uid://dxei4rnpllf1d" path="res://audio/music/StardewSongs/STATUS_THEME.ogg" id="25_h2e5n"]
+[ext_resource type="AudioStream" uid="uid://da18pc8g31kan" path="res://audio/music/StardewSongs/remix song/CHIZU_THEME.ogg" id="16_3rm37"]
+[ext_resource type="AudioStream" uid="uid://bo1mcokufegfj" path="res://audio/music/StardewSongs/remix song/STELYRA_THEME.ogg" id="17_ufe2k"]
+[ext_resource type="AudioStream" uid="uid://b6h0clnq3ht61" path="res://audio/music/StardewSongs/remix song/IRLA_THEME.ogg" id="17_uj3df"]
+[ext_resource type="AudioStream" uid="uid://dhxx0hvh21h2o" path="res://audio/music/StardewSongs/remix song/NEW DAY THEME.mp3" id="19_uj3df"]
 [ext_resource type="AudioStream" uid="uid://djg3yomh0a5fr" path="res://audio/music/StardewSongs/FISHING_THEME.ogg" id="25_x3jwi"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_m6ggh"]
-clip_count = 17
+clip_count = 23
 clip_0/name = &"GAME_STATE1"
 clip_0/stream = ExtResource("4_8b11i")
 clip_0/auto_advance = 0
@@ -46,34 +52,52 @@ clip_6/auto_advance = 0
 clip_7/name = &"CLOSERFINAL"
 clip_7/stream = ExtResource("11_8igv3")
 clip_7/auto_advance = 0
-clip_8/name = &"NEW_DAY"
-clip_8/stream = ExtResource("25_h2e5n")
+clip_8/name = &"GOLEM_THEME"
+clip_8/stream = ExtResource("5_fasow")
 clip_8/auto_advance = 0
-clip_9/name = &"GOLEM_THEME"
-clip_9/stream = ExtResource("5_fasow")
+clip_9/name = &"FOREST_THEME"
+clip_9/stream = ExtResource("6_1bal0")
 clip_9/auto_advance = 0
-clip_10/name = &"FOREST_THEME"
-clip_10/stream = ExtResource("6_1bal0")
+clip_10/name = &"DAY_THEME"
+clip_10/stream = ExtResource("7_dv115")
 clip_10/auto_advance = 0
-clip_11/name = &"DAY_THEME"
-clip_11/stream = ExtResource("7_dv115")
+clip_11/name = &"AFTERNON_THEME"
+clip_11/stream = ExtResource("8_tesok")
 clip_11/auto_advance = 0
-clip_12/name = &"AFTERNON_THEME"
-clip_12/stream = ExtResource("8_tesok")
+clip_12/name = &"NIGHT_THEME"
+clip_12/stream = ExtResource("9_s7ae5")
 clip_12/auto_advance = 0
-clip_13/name = &"NIGHT_THEME"
-clip_13/stream = ExtResource("9_s7ae5")
+clip_13/name = &"NIGHT_LATE_THEME"
+clip_13/stream = ExtResource("10_s7ae5")
 clip_13/auto_advance = 0
-clip_14/name = &"NIGHT_LATE_THEME"
-clip_14/stream = ExtResource("10_s7ae5")
+clip_14/name = &"CAVE_THEME"
+clip_14/stream = ExtResource("11_w4e61")
 clip_14/auto_advance = 0
-clip_15/name = &"CAVE_THEME"
-clip_15/stream = ExtResource("11_w4e61")
+clip_15/name = &"CEMENTERY_THEME"
+clip_15/stream = ExtResource("11_s7ae5")
 clip_15/auto_advance = 0
-clip_16/name = &"CEMENTERY_THEME"
-clip_16/stream = ExtResource("11_s7ae5")
+clip_16/name = &"MENU_INTERFACE"
+clip_16/stream = ExtResource("12_w4e61")
 clip_16/auto_advance = 0
-initial_clip = 11
+clip_17/name = &"npc_Otziri_THEME"
+clip_17/stream = ExtResource("13_uebr4")
+clip_17/auto_advance = 0
+clip_18/name = &"Havany_THEME"
+clip_18/stream = ExtResource("14_ype7x")
+clip_18/auto_advance = 0
+clip_19/name = &"npc_Chizu_THEME"
+clip_19/stream = ExtResource("16_3rm37")
+clip_19/auto_advance = 0
+clip_20/name = &"npc_Irla_THEME"
+clip_20/stream = ExtResource("17_uj3df")
+clip_20/auto_advance = 0
+clip_21/name = &"npc_Stelyra_THEME"
+clip_21/stream = ExtResource("17_ufe2k")
+clip_21/auto_advance = 0
+clip_22/name = &"NEW DAY"
+clip_22/stream = ExtResource("19_uj3df")
+clip_22/auto_advance = 0
+initial_clip = 10
 
 [node name="AudioManager" type="Node"]
 process_mode = 3

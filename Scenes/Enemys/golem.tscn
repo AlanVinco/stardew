@@ -534,6 +534,8 @@ bg_color = Color(0.926854, 0, 0.161413, 1)
 
 [node name="Golem" type="CharacterBody2D"]
 script = ExtResource("1_grxw8")
+max_health = 500
+health = 500
 EnemyName = "golem"
 
 [node name="FiniteStateMachine" type="Node" parent="." node_paths=PackedStringArray("state")]

@@ -54,6 +54,7 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 				$Mojada.visible = false
 				ground_state = "arada"
 				Stats.expend_energy(2)
+				Global.use_item("AXE", "")
 				$CPUParticles2D.emitting = true
 				$CPUParticles2D.color = Color("534100")
 				await get_tree().create_timer(0.5).timeout
@@ -69,6 +70,7 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 				$Mojada.visible = true
 				ground_state = "mojada"
 				Stats.expend_energy(2)
+				Global.use_item("AXE", "")
 				$CPUParticles2D.emitting = true
 				$CPUParticles2D.color = Color("1f00c6")
 				await get_tree().create_timer(0.5).timeout
@@ -105,6 +107,7 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 		"plant_name": plant_selected,
 		"plant_stage": saved.get("plant_stage", 0) if saved else 0
 		})
+		
 
 
 

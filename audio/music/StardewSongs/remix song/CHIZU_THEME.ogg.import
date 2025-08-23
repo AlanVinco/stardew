@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://da18pc8g31kan"
+path="res://.godot/imported/CHIZU_THEME.ogg-9b284d8fae4273bbc3664194b3cf21c2.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/StardewSongs/remix song/CHIZU_THEME.ogg"
+dest_files=["res://.godot/imported/CHIZU_THEME.ogg-9b284d8fae4273bbc3664194b3cf21c2.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

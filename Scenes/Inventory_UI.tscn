@@ -9,7 +9,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_ybuun")
 
-[node name="GridContainer" type="GridContainer" parent="."]
+[node name="GridContainer" type="GridContainer" parent="." groups=["inventory"]]
 layout_mode = 0
 offset_left = 200.0
 offset_top = 200.0

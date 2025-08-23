@@ -7,7 +7,7 @@ extends Control
 func _ready() -> void:
 	#hace queue free del nodo visual 
 	TimeManager.pause_time()
-	#AudioManager.start_song("NEW_DAY")
+	AudioManager.start_song("NEW DAY")
 	GlobalStats.day += 1
 	lbl_day.text = tr("text_day") +" "+ str(GlobalStats.day)
 
@@ -18,6 +18,9 @@ func _on_btn_nex_pressed() -> void:
 	Stats.energy = Stats.MAX_ENERGY
 	Stats.life = Stats.MAX_LIFE
 	Stats.mana = 100
+	Stats.item_selected = ""
+	Stats.item_name_selected = ""
+	Global.mystery_box = true
 	
 	TimeManager.reset_day()
 	#TimeManager.grow_all_plants()

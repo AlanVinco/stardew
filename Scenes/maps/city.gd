@@ -4,6 +4,7 @@ extends Node2D
 @export var mapname = "CITY"
 
 func _ready():
+	TimeManager.update_npc_data()
 	player_position()
 	light_status()
 	GlobalStats.time_changed.connect(light_status)

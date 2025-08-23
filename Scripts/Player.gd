@@ -265,6 +265,7 @@ func apply_item_effect(item):
 		"ENERGY":
 			if Stats.energy < Stats.MAX_ENERGY:
 				var heal_amount = check_quantity_heal_energy(item["name"])
+				print(heal_amount)
 				Stats.energy = min(Stats.energy + heal_amount, Stats.MAX_ENERGY)
 				heal_effect_yellow()
 
@@ -302,6 +303,10 @@ func apply_item_effect(item):
 			AudioManager.sound.stream = load("res://audio/sound/ropa1.ogg")
 			AudioManager.sound.play()
 			check_armor_sprites_and_stats("PLANT ARMOR")
+		"ARMOR LVL 2":
+			AudioManager.sound.stream = load("res://audio/sound/ropa1.ogg")
+			AudioManager.sound.play()
+			check_armor_sprites_and_stats("STONE ARMOR")
 		_:
 			print("There is no effect for this item")
 			
@@ -313,7 +318,7 @@ func use_hotbar_item(slot_index):
 			# Use item
 			var item_usable = check_item_type(item)
 			if item_usable:
-				apply_item_effect(item)
+				#apply_item_effect(item)
 				# Remove item
 				item["quantity"] -= 1
 				if item["quantity"] <= 0:
@@ -364,12 +369,16 @@ func check_item_type(item):
 		return false
 	if item.type == "ROD":
 		return false
+	if item.effect != "":
+		apply_item_effect(item)
+		return true
 	else:
 		check_hand_item()
 		#return true
 	
 
 func update_stats():
+	#print(Stats.MAX_ENERGY, "ENERGIA")
 	progress_bar_hp.max_value = Stats.MAX_LIFE
 	progress_bar_hp.value = Stats.life
 	label_hp.text = str(Stats.life, " %")
@@ -413,6 +422,7 @@ func _play_idle_animation() -> void:
 # GameManager.gd (autoload)
 
 func _on_button_pressed() -> void:
+	$Button.visible = false
 	if !is_dead:
 		Stats.expend_energy(10)
 		Global.use_item("ROD", "")
@@ -564,6 +574,10 @@ func current_total_mele_damage():
 	if !W_activate:
 		if Stats.item_name_selected.contains("WOODEN"):
 			return randf_range(1, 10)
+		if Stats.item_name_selected.contains("STONE"):
+			return randf_range(10, 20)
+		else:
+			return 0
 	elif W_activate:
 		#si esta activa pero no tiene ira o si tiene ira
 		if NEX_HIT_IRA:
@@ -571,11 +585,15 @@ func current_total_mele_damage():
 			return 1000
 		else:
 			return randf_range(50, 100)
+	else:
+		return 0
 
 func current_total_ranged_damage():
 	Stats.expend_energy(1)
 	if Stats.item_name_selected.contains("WOODEN"):
 		return randf_range(0, 7)
+	if Stats.item_name_selected.contains("STONE"):
+		return randf_range(0, 15)
 
 func heal_effect_green():
 	$Heal.play()
@@ -606,6 +624,20 @@ func check_quantity_heal_energy(data):
 	match data:
 			"SLIME MEAT", "PLAYERVISUAL":
 				return 20
+			"WATER BOTTLE":
+				return 50
+			"FISH LVL 1":
+				return 50
+			"FISH LVL 2":
+				return 80
+			"FISH LVL 3":
+				return 100
+			"FISH LVL 4":
+				return 150
+			"FISH LVL 5":
+				return 180
+			"FISH LVL 6":
+				return 200
 
 #SHAKE
 var shake_enabled: bool = false  # Controla si el shake está activo o no
@@ -799,22 +831,42 @@ func _on_time_speed_timeout() -> void:
 @onready var texture_hand_icon: TextureRect = $InventoryHotbar/MarginContainer2/HandIcon/TextureHandIcon
 
 func check_hand_item():
-	print("se activo revisar mano")
-	if Stats.item_name_selected == "WOODEN SWORD":
+	#print("se activo revisar mano")
+	if Stats.item_name_selected.contains("SWORD"):
 		texture_hand_icon.texture = load("res://Assets/ui/hand_icon/sword_icon.png")
 		shovel_item.cancel_shovel()
 		fork_item.cancel_fork()
-	elif Stats.item_name_selected == "WOODEN BOW":
+	elif Stats.item_name_selected.contains("BOW"):
 		texture_hand_icon.texture = load("res://Assets/ui/hand_icon/arrow_hand_icon.png")
 		shovel_item.cancel_shovel()
 		fork_item.cancel_fork()
-	elif Stats.item_name_selected == "WOODEN SHOVEL":
-		#texture_hand_icon.texture = load("res://Assets/ui/hand_icon/arrow_hand_icon.png")
+	elif Stats.item_name_selected.contains("SHOVEL"):
+		texture_hand_icon.texture = load("res://Assets/ui/hand_icon/shovel_icon.png")
 		shovel_item.use_wood_shovel_item()
 		fork_item.cancel_fork()
-	elif Stats.item_name_selected == "WOODEN DIGGING FORK":
-		#texture_hand_icon.texture = load("res://Assets/ui/hand_icon/arrow_hand_icon.png")
+	elif Stats.item_name_selected.contains("DIGGING"):
+		texture_hand_icon.texture = load("res://Assets/ui/hand_icon/digging_icon.png")
 		fork_item.use_wood_fork()
+		shovel_item.cancel_shovel()
+	elif Stats.item_name_selected.contains("ROD"):
+		texture_hand_icon.texture = load("res://Assets/ui/hand_icon/rod_icon.png")
+		fork_item.cancel_fork()
+		shovel_item.cancel_shovel()
+	elif Stats.item_name_selected.contains("BUCKET"):
+		texture_hand_icon.texture = load("res://Assets/ui/hand_icon/bucket_icon.png")
+		fork_item.cancel_fork()
+		shovel_item.cancel_shovel()
+	elif Stats.item_name_selected.contains("PICKAXE"):
+		texture_hand_icon.texture = load("res://Assets/ui/hand_icon/pickaxe_icon.png")
+		fork_item.cancel_fork()
+		shovel_item.cancel_shovel()
+	elif Stats.item_name_selected.contains("AXE"):
+		texture_hand_icon.texture = load("res://Assets/ui/hand_icon/axe_icon.png")
+		fork_item.cancel_fork()
+		shovel_item.cancel_shovel()
+	elif Stats.item_name_selected.contains("HOE"):
+		texture_hand_icon.texture = load("res://Assets/ui/hand_icon/hoe_icon.png")
+		fork_item.cancel_fork()
 		shovel_item.cancel_shovel()
 	else:
 		texture_hand_icon.texture = load("res://Assets/ui/hand_icon/hand_icon.png")
@@ -826,6 +878,8 @@ func check_armor_sprites_and_stats(value):
 	match  value:
 		"PLANT ARMOR":
 			animated_sprite.sprite_frames = load("res://Scenes/player/Player PLANT ARMOR.tres")
+		"STONE ARMOR":
+			animated_sprite.sprite_frames = load("res://Scenes/player/player_armor3.tres")
 		_:
 			animated_sprite.sprite_frames = load("res://Scenes/player/Player_normal_sprites.tres")
 

@@ -81,6 +81,13 @@ animations = [{
 
 [node name="Girl5" instance=ExtResource("1_d1xck")]
 npc_name = "npc_Otziri"
+regalo_por_fase = {
+0: ["WOODEN BOW"],
+1: ["STONE BOW"],
+2: ["STONE"],
+3: ["STONE"],
+4: ["STONE"]
+}
 
 [node name="Anim" type="AnimatedSprite2D" parent="." index="8"]
 sprite_frames = SubResource("SpriteFrames_ra5hy")

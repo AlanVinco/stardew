@@ -81,6 +81,13 @@ animations = [{
 
 [node name="Girl4" instance=ExtResource("1_leph5")]
 npc_name = "npc_Stelyra"
+regalo_por_fase = {
+0: ["OLD ROOSTER"],
+1: ["OLD MALE RABBIT"],
+2: ["OLD BULL"],
+3: ["OLD MALE SNAKE"],
+4: ["MALE AXOLOTE"]
+}
 
 [node name="Anim" type="AnimatedSprite2D" parent="." index="8"]
 sprite_frames = SubResource("SpriteFrames_shojy")

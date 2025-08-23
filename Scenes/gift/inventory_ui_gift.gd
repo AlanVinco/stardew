@@ -13,26 +13,52 @@ var dragged_slot = null
 func _ready():
 	line_money_edit.text_changed.connect(_only_numbers)
 	# Connect function to signal to update inventory UI
+#func _ready():
 	Global.inventory_updated.connect(_on_inventory_updated)
+	Global.item_updated.connect(_on_item_updated) # ← actualizaciones finas por índice
 	_on_inventory_updated()
+
+func _on_item_updated(index):
+	#print("item_update")
+	# Actualiza solo el slot afectado
+	if index < 0 or index >= grid_container.get_child_count():
+		return
+	var slot := grid_container.get_child(index)
+	slot.set_slot_index(index)
+	var item = Global.inventory[index]
+	if item != null:
+		slot.set_item(item)
+	else:
+		slot.set_empty()
+
 
 # Update inventory UI
 func _on_inventory_updated():
-	# Clear existing slots
+	#print("inventory_update")
+	# Deja exactamente el mismo número de slots que el inventario
 	clear_grid_container()
-	# Add slots for each inventory position
-	for item in Global.inventory:
+
+	# Recorremos por índice para poder asignar slot_index
+	for i in range(Global.inventory.size()):
 		var slot = Global.inventory_slot_scene.instantiate()
-		
+
+		# MUY IMPORTANTE: cada slot debe saber qué índice representa
+		slot.set_slot_index(i)
+
+		# Conexiones de drag & drop
 		slot.drag_start.connect(_on_drag_start)
 		slot.drag_end.connect(_on_drag_end)
-		
+
+		# Añadir a la grilla
 		grid_container.add_child(slot)
+
+		# Pintar el contenido del slot según el inventario
+		var item = Global.inventory[i]
 		if item != null:
 			slot.set_item(item)
-			
 		else:
-			slot.set_empty() 
+			slot.set_empty()
+
 				
 # Clear inventory UI grid	
 func clear_grid_container():

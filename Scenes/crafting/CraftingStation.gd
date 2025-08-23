@@ -11,8 +11,9 @@ func _ready():
 
 func load_recipes():
 	var all_recipes = preload("res://Scenes/crafting/crafting_recipes.gd").CRAFTING_RECIPES
-	var phase_recipes = all_recipes.filter(func(r): return r["phase"] == GlobalStats.crafting_phase)
+	var phase_recipes = all_recipes.filter(func(r): return GlobalStats.crafting_phase in r["phase"])
 	crafting_ui.display_recipes(phase_recipes)
+
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

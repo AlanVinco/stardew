@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://pafl45kkcunq" path="res://Assets/characters/players/speed_hab.png" id="9_y6y60"]
 [ext_resource type="Texture2D" uid="uid://di0bwqhf5hhs2" path="res://Assets/hud/coins-Sheet.png" id="10_yoq75"]
 [ext_resource type="Theme" uid="uid://xrt7f1h41bk1" path="res://Scenes/UI/button_talk.tres" id="11_ksbbd"]
-[ext_resource type="SpriteFrames" uid="uid://c5ut67weeuinm" path="res://Scenes/player/Player PLANT ARMOR.tres" id="11_xixlo"]
+[ext_resource type="SpriteFrames" uid="uid://duy2pg2lqsm3e" path="res://Scenes/player/player_armor3.tres" id="12_y6y60"]
 [ext_resource type="AudioStream" uid="uid://6vv23pxshn7" path="res://audio/sound/stardew/golpe_palo.mp3" id="15_1e7my"]
 [ext_resource type="AudioStream" uid="uid://cxjvl7g3n3iu2" path="res://audio/sound/stardew/hit_player.ogg" id="16_arntx"]
 [ext_resource type="SpriteFrames" uid="uid://c4ratygpw0ltm" path="res://Scenes/player/Player_normal_sprites.tres" id="16_pqity"]
@@ -1271,7 +1271,7 @@ animation = &"idle"
 
 [node name="TestAnimations" type="AnimatedSprite2D" parent="."]
 visible = false
-sprite_frames = ExtResource("11_xixlo")
+sprite_frames = ExtResource("12_y6y60")
 animation = &"walk"
 
 [node name="AnimatedSlash" type="AnimatedSprite2D" parent="."]
